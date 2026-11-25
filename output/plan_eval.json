@@ -1,0 +1,1662 @@
+{
+  "summary": {
+    "plans_built": 27,
+    "build_failures": [],
+    "ideas_written": 118,
+    "ideas_kept": 118,
+    "pass_rate": 1.0,
+    "areas_without_an_idea": [],
+    "pass": true
+  },
+  "plans": [
+    {
+      "team": "Customer Support Billing Help",
+      "candidates": [
+        "Asking for and acting on input",
+        "Knowing what is expected"
+      ],
+      "ideas": {
+        "Q07": [
+          {
+            "text": "Reserve five minutes in each weekly huddle to ask for input on one billing-help workflow or policy issue.",
+            "habit": "Ask the team for their input explicitly",
+            "citations": [
+              "TD-C9-b",
+              "TD-C9-d"
+            ]
+          },
+          {
+            "text": "At the next team meeting, review the last input list and mark each item done, pending, or not proceeding, with a brief reason.",
+            "habit": "Report back what was done with it, or why not",
+            "citations": [
+              "TD-C9-c",
+              "TD-C9-b"
+            ]
+          }
+        ],
+        "Q01": [
+          {
+            "text": "Before starting any new queue project, add a done checklist with required fields, examples, and quality checks to the shared ticket.",
+            "habit": "Say exactly what a finished piece of work looks like",
+            "citations": [
+              "TI-D1-a",
+              "W13-2"
+            ]
+          },
+          {
+            "text": "For each non-urgent task agreed in team meetings, add a calendar due date before the meeting ends.",
+            "habit": "Give a clear due date",
+            "citations": [
+              "TI-D2-a",
+              "W17-8"
+            ]
+          }
+        ]
+      },
+      "dropped": [],
+      "citations": {
+        "TD-C9-b": "Detert & Burris (2007), definition p.871; managerial implications p.882",
+        "TD-C9-c": "Morrison (2014), p.182",
+        "TD-C9-d": "Edmondson (1999), results pp.365 to 368, Tables 4 to 6; appendix p.382",
+        "TI-D1-a": "Locke & Latham (2002), p.706, left column, 2nd paragraph",
+        "TI-D2-a": "Locke & Latham (2002), p.705, right column, 2nd paragraph",
+        "W13-2": "Gallup, Many Employees Don't Know What's Expected of Them at Work, 2015-10-13",
+        "W17-8": "Gallup, What to Do With Employee Survey Results, 2006-08-10"
+      },
+      "seconds": 18.8
+    },
+    {
+      "team": "Customer Support Escalations",
+      "candidates": [
+        "Having the information and tools to do the work",
+        "Asking for and acting on input",
+        "Knowing what is expected"
+      ],
+      "ideas": {
+        "Q02": [
+          {
+            "text": "Publish and pin an escalation help map listing where to find top resources, tools, and support channels for common issue types.",
+            "habit": "Point people to the information, tools, or person who can help",
+            "citations": [
+              "W10-4",
+              "W17-8"
+            ]
+          },
+          {
+            "text": "Use a handoff template that starts with the exact article, tool, or channel to use next, including a live link.",
+            "habit": "Point people to the information, tools, or person who can help",
+            "citations": [
+              "W10-4",
+              "W17-8"
+            ]
+          }
+        ],
+        "Q07": [
+          {
+            "text": "Before requesting suggestions, state what is in scope, how submissions will be reviewed, and when the team will hear back.",
+            "habit": "Say what you will do with the input",
+            "citations": [
+              "TD-C9-b",
+              "TD-C9-c"
+            ]
+          },
+          {
+            "text": "At the next huddle, review last round's suggestions and mark each done, planned, or not now, with a brief reason.",
+            "habit": "Report back what was done with it, or why not",
+            "citations": [
+              "TD-C9-c",
+              "TD-C9-d"
+            ]
+          }
+        ],
+        "Q01": [
+          {
+            "text": "For recurring escalations, add a \"done looks like\" checklist to the template with required fields, customer update, and closure criteria.",
+            "habit": "Say exactly what a finished piece of work looks like",
+            "citations": [
+              "TI-D1-a",
+              "W13-2"
+            ]
+          },
+          {
+            "text": "Put a calendar date and timezone on each escalation task in the tracker; replace \"ASAP\" and \"soon\" wording.",
+            "habit": "Give a clear due date",
+            "citations": [
+              "TI-D2-a",
+              "TI-D2-c"
+            ]
+          }
+        ]
+      },
+      "dropped": [],
+      "citations": {
+        "TD-C9-b": "Detert & Burris (2007), definition p.871; managerial implications p.882",
+        "TD-C9-c": "Morrison (2014), p.182",
+        "TD-C9-d": "Edmondson (1999), results pp.365 to 368, Tables 4 to 6; appendix p.382",
+        "TI-D1-a": "Locke & Latham (2002), p.706, left column, 2nd paragraph",
+        "TI-D2-a": "Locke & Latham (2002), p.705, right column, 2nd paragraph",
+        "TI-D2-c": "Hanke, Alikaj, & Patel (2022), p.126, section 2.1, 4th paragraph; p.127, section 2.2, 4th paragraph",
+        "W10-4": "Gallup, How to Measure Employee Engagement With the Q12, 2021-10-22",
+        "W13-2": "Gallup, Many Employees Don't Know What's Expected of Them at Work, 2015-10-13",
+        "W17-8": "Gallup, What to Do With Employee Survey Results, 2006-08-10"
+      },
+      "seconds": 19.8
+    },
+    {
+      "team": "Customer Support Onboarding",
+      "candidates": [
+        "Asking for and acting on input",
+        "Recognition for good work",
+        "Knowing what is expected"
+      ],
+      "ideas": {
+        "Q07": [
+          {
+            "text": "End each weekly huddle with one round: What should we start, stop, or change this week?",
+            "habit": "Ask the team for their input explicitly",
+            "citations": [
+              "TD-C9-b",
+              "TD-C9-d"
+            ]
+          },
+          {
+            "text": "At the next team meeting, review last month's suggestions and note tried, not tried, or pending, with reasons.",
+            "habit": "Report back what was done with it, or why not",
+            "citations": [
+              "TD-C9-c",
+              "TD-C9-b"
+            ]
+          }
+        ],
+        "Q04": [
+          {
+            "text": "Reserve two minutes in each weekly huddle to name one recent task done well and why it mattered.",
+            "habit": "Praise the specific work, not the person",
+            "citations": [
+              "W10-9",
+              "PF-F1-b"
+            ]
+          },
+          {
+            "text": "When sharing thanks in chat, use 'for [specific task/result]' and avoid labels like 'star' or 'rockstar'.",
+            "habit": "Praise the specific work, not the person",
+            "citations": [
+              "PF-F1-b",
+              "W04-2"
+            ]
+          }
+        ],
+        "Q01": [
+          {
+            "text": "Before starting each onboarding update, write a done definition with required sections, example links, and review checklist.",
+            "habit": "Say exactly what a finished piece of work looks like",
+            "citations": [
+              "TI-D1-a",
+              "W13-2"
+            ]
+          },
+          {
+            "text": "Add a calendar due date to every team task card before work starts; replace 'ASAP' or 'soon' with a date.",
+            "habit": "Give a clear due date",
+            "citations": [
+              "TI-D2-a",
+              "W17-8"
+            ]
+          }
+        ]
+      },
+      "dropped": [],
+      "citations": {
+        "PF-F1-b": "Kluger & DeNisi (1996), p.273, Table 2, Praise row",
+        "TD-C9-b": "Detert & Burris (2007), definition p.871; managerial implications p.882",
+        "TD-C9-c": "Morrison (2014), p.182",
+        "TD-C9-d": "Edmondson (1999), results pp.365 to 368, Tables 4 to 6; appendix p.382",
+        "TI-D1-a": "Locke & Latham (2002), p.706, left column, 2nd paragraph",
+        "TI-D2-a": "Locke & Latham (2002), p.705, right column, 2nd paragraph",
+        "W04-2": "Gallup, A Great Manager's Most Important Habit, 2023-05-29",
+        "W10-9": "Gallup, How to Measure Employee Engagement With the Q12, 2021-10-22",
+        "W13-2": "Gallup, Many Employees Don't Know What's Expected of Them at Work, 2015-10-13",
+        "W17-8": "Gallup, What to Do With Employee Survey Results, 2006-08-10"
+      },
+      "seconds": 21.5
+    },
+    {
+      "team": "Customer Support Tier1",
+      "candidates": [
+        "Asking for and acting on input",
+        "Having the information and tools to do the work",
+        "Recognition for good work"
+      ],
+      "ideas": {
+        "Q07": [
+          {
+            "text": "Add one standing huddle question: \"What should we change in our support process this week?\"",
+            "habit": "Ask the team for their input explicitly",
+            "citations": [
+              "TD-C9-b",
+              "TD-C9-a"
+            ]
+          },
+          {
+            "text": "After each input round, post a short update listing what was tried, what was not, and why.",
+            "habit": "Report back what was done with it, or why not",
+            "citations": [
+              "TD-C9-c",
+              "TD-C9-b"
+            ]
+          }
+        ],
+        "Q02": [
+          {
+            "text": "Create and pin a one-page map linking the top five case types to the article, tool, or contact that helps.",
+            "habit": "Point people to the information, tools, or person who can help",
+            "citations": [
+              "TI-D4-e",
+              "W17-8",
+              "W10-4"
+            ]
+          },
+          {
+            "text": "At each weekly review, add newly needed links or contacts to the shared resource list for recurring blockers.",
+            "habit": "Point people to the information, tools, or person who can help",
+            "citations": [
+              "TI-D4-e",
+              "W17-8"
+            ]
+          }
+        ],
+        "Q04": [
+          {
+            "text": "In each weekly huddle, share two examples of good work by describing the task completed and its value, without trait labels.",
+            "habit": "Praise the specific work, not the person",
+            "citations": [
+              "PF-F1-b",
+              "W10-9",
+              "W04-2"
+            ]
+          },
+          {
+            "text": "Rewrite recognition messages in the shared chat to name the specific action, result, and timing instead of general compliments about the person.",
+            "habit": "Praise the specific work, not the person",
+            "citations": [
+              "PF-F1-c",
+              "PF-F1-b",
+              "W04-4"
+            ]
+          }
+        ]
+      },
+      "dropped": [],
+      "citations": {
+        "PF-F1-b": "Kluger & DeNisi (1996), p.273, Table 2, Praise row",
+        "PF-F1-c": "Su & Jiang (2023), p.4, Sample and procedure and Measures; p.5, Table 3",
+        "TD-C9-a": "Detert & Burris (2007), Study 1 results p.873 and p.876; Study 2 results p.879; discussion p.880",
+        "TD-C9-b": "Detert & Burris (2007), definition p.871; managerial implications p.882",
+        "TD-C9-c": "Morrison (2014), p.182",
+        "TI-D4-e": "Alvero, Bucklin, & Austin (2001), Table 3, p.17",
+        "W04-2": "Gallup, A Great Manager's Most Important Habit, 2023-05-29",
+        "W04-4": "Gallup, A Great Manager's Most Important Habit, 2023-05-29",
+        "W10-4": "Gallup, How to Measure Employee Engagement With the Q12, 2021-10-22",
+        "W10-9": "Gallup, How to Measure Employee Engagement With the Q12, 2021-10-22",
+        "W17-8": "Gallup, What to Do With Employee Survey Results, 2006-08-10"
+      },
+      "seconds": 21.4
+    },
+    {
+      "team": "Customer Support Tier2",
+      "candidates": [
+        "Asking for and acting on input",
+        "Talking about progress",
+        "Having the information and tools to do the work"
+      ],
+      "ideas": {
+        "Q07": [
+          {
+            "text": "In the next team huddle, ask for two suggestions on one current workflow issue and note them in the meeting record.",
+            "habit": "Ask the team for their input explicitly",
+            "citations": [
+              "TD-C9-b",
+              "TD-C9-d"
+            ]
+          },
+          {
+            "text": "Within one week of collecting suggestions, post what was tried, deferred, or declined, with a brief reason for each item.",
+            "habit": "Report back what was done with it, or why not",
+            "citations": [
+              "TD-C9-c",
+              "TD-C9-b"
+            ]
+          }
+        ],
+        "Q11": [
+          {
+            "text": "When assigning any task this sprint, include a specific check-in date in the ticket or handoff note.",
+            "habit": "Set a check-in point when assigning work",
+            "citations": [
+              "TI-D5-a",
+              "TI-D5-b"
+            ]
+          },
+          {
+            "text": "At each check-in, record progress against the goal or the last result using one shared measure already used by the team.",
+            "habit": "Compare progress with the goal or the last result",
+            "citations": [
+              "PF-F3-a",
+              "PF-F3-b",
+              "PF-F3-e"
+            ]
+          }
+        ],
+        "Q02": [
+          {
+            "text": "For each new process change this month, post the current guide, required tool link, and help contact in the team channel.",
+            "habit": "Point people to the information, tools, or person who can help",
+            "citations": [
+              "W10-4",
+              "W17-8"
+            ]
+          },
+          {
+            "text": "Add a pinned resource list for common Tier2 tasks with links to information, tools, and escalation contacts, then review it in a huddle.",
+            "habit": "Point people to the information, tools, or person who can help",
+            "citations": [
+              "TI-D4-e",
+              "W10-4",
+              "W04-5"
+            ]
+          }
+        ]
+      },
+      "dropped": [],
+      "citations": {
+        "PF-F3-a": "Locke & Latham (2002), p.708, right column, Feedback section, 1st paragraph",
+        "PF-F3-b": "Kluger & DeNisi (1996), p.273, Table 2, Velocity row",
+        "PF-F3-e": "Alvero, Bucklin, & Austin (2001), Table 4, p.19",
+        "TD-C9-b": "Detert & Burris (2007), definition p.871; managerial implications p.882",
+        "TD-C9-c": "Morrison (2014), p.182",
+        "TD-C9-d": "Edmondson (1999), results pp.365 to 368, Tables 4 to 6; appendix p.382",
+        "TI-D4-e": "Alvero, Bucklin, & Austin (2001), Table 3, p.17",
+        "TI-D5-a": "Locke & Latham (2002), p.708, right column, Feedback section, 1st paragraph",
+        "TI-D5-b": "Neubert (1998), Table 1, p.329",
+        "W04-5": "Gallup, A Great Manager's Most Important Habit, 2023-05-29",
+        "W10-4": "Gallup, How to Measure Employee Engagement With the Q12, 2021-10-22",
+        "W17-8": "Gallup, What to Do With Employee Survey Results, 2006-08-10"
+      },
+      "seconds": 8.6
+    },
+    {
+      "team": "Engineering Data",
+      "candidates": [
+        "Having the information and tools to do the work",
+        "Encouragement to grow"
+      ],
+      "ideas": {
+        "Q02": [
+          {
+            "text": "Create a shared help map listing common tasks, where the guide lives, required tools, and the channel or role to ask.",
+            "habit": "Point people to the information, tools, or person who can help",
+            "citations": [
+              "TI-D4-e",
+              "W17-8"
+            ]
+          },
+          {
+            "text": "During standup, when a blocker is raised, post the relevant document, tool link, or support contact in the team channel.",
+            "habit": "Point people to the information, tools, or person who can help",
+            "citations": [
+              "W10-4",
+              "W17-8"
+            ]
+          }
+        ],
+        "Q06": [
+          {
+            "text": "After each review, record one specific next step to improve the work and the next occasion to try it.",
+            "habit": "Give a concrete next step for improving",
+            "citations": [
+              "PF-F4-a",
+              "PF-F4-b"
+            ]
+          },
+          {
+            "text": "In retrospectives, compare current practice with the ideal and add one concrete improvement step per topic to the notes.",
+            "habit": "Give a concrete next step for improving",
+            "citations": [
+              "W31-7",
+              "PF-F4-a"
+            ]
+          }
+        ]
+      },
+      "dropped": [],
+      "citations": {
+        "PF-F4-a": "Kluger & DeNisi (1996), p.273, Table 2, Correct solution row",
+        "PF-F4-b": "Kluger & DeNisi (1996), p.268, left column, 2nd paragraph",
+        "TI-D4-e": "Alvero, Bucklin, & Austin (2001), Table 3, p.17",
+        "W10-4": "Gallup, How to Measure Employee Engagement With the Q12, 2021-10-22",
+        "W17-8": "Gallup, What to Do With Employee Survey Results, 2006-08-10",
+        "W31-7": "Gallup, Five Questions You Must Ask Your Team, 2013-05-30"
+      },
+      "seconds": 11.3
+    },
+    {
+      "team": "Engineering Infrastructure",
+      "candidates": [
+        "Knowing what is expected",
+        "Encouragement to grow",
+        "Having the information and tools to do the work"
+      ],
+      "ideas": {
+        "Q01": [
+          {
+            "text": "For each new work item, add a 'done looks like' checklist before work starts.",
+            "habit": "Say exactly what a finished piece of work looks like",
+            "citations": [
+              "TI-D1-a",
+              "W13-2"
+            ]
+          },
+          {
+            "text": "Before sprint work begins, record a calendar due date for every committed task.",
+            "habit": "Give a clear due date",
+            "citations": [
+              "TI-D2-a",
+              "TI-D2-c"
+            ]
+          }
+        ],
+        "Q06": [
+          {
+            "text": "In each review comment, include one specific next step to try in the next task.",
+            "habit": "Give a concrete next step for improving",
+            "citations": [
+              "PF-F4-a",
+              "W31-7"
+            ]
+          },
+          {
+            "text": "End each retrospective with one written improvement step for the next cycle.",
+            "habit": "Give a concrete next step for improving",
+            "citations": [
+              "PF-F4-b",
+              "W31-7"
+            ]
+          }
+        ],
+        "Q02": [
+          {
+            "text": "When a blocker appears, add a link to the relevant doc, tool, or support channel in the work item.",
+            "habit": "Point people to the information, tools, or person who can help",
+            "citations": [
+              "W10-4",
+              "W17-8"
+            ]
+          },
+          {
+            "text": "Create a pinned 'where to get help' note listing key docs, tools, and contact channels.",
+            "habit": "Point people to the information, tools, or person who can help",
+            "citations": [
+              "W10-4",
+              "W17-8"
+            ]
+          }
+        ]
+      },
+      "dropped": [],
+      "citations": {
+        "PF-F4-a": "Kluger & DeNisi (1996), p.273, Table 2, Correct solution row",
+        "PF-F4-b": "Kluger & DeNisi (1996), p.268, left column, 2nd paragraph",
+        "TI-D1-a": "Locke & Latham (2002), p.706, left column, 2nd paragraph",
+        "TI-D2-a": "Locke & Latham (2002), p.705, right column, 2nd paragraph",
+        "TI-D2-c": "Hanke, Alikaj, & Patel (2022), p.126, section 2.1, 4th paragraph; p.127, section 2.2, 4th paragraph",
+        "W10-4": "Gallup, How to Measure Employee Engagement With the Q12, 2021-10-22",
+        "W13-2": "Gallup, Many Employees Don't Know What's Expected of Them at Work, 2015-10-13",
+        "W17-8": "Gallup, What to Do With Employee Survey Results, 2006-08-10",
+        "W31-7": "Gallup, Five Questions You Must Ask Your Team, 2013-05-30"
+      },
+      "seconds": 10.4
+    },
+    {
+      "team": "Engineering Mobile",
+      "candidates": [
+        "Encouragement to grow",
+        "Asking for and acting on input"
+      ],
+      "ideas": {
+        "Q06": [
+          {
+            "text": "In the next retro, compare current practice with the team's ideal and record one concrete next step to improve it.",
+            "habit": "Give a concrete next step for improving",
+            "citations": [
+              "W31-7"
+            ]
+          },
+          {
+            "text": "After each code review, add one specific improvement step to the notes, focused on the work and the correct solution.",
+            "habit": "Give a concrete next step for improving",
+            "citations": [
+              "PF-F4-a",
+              "PF-F4-b"
+            ]
+          }
+        ],
+        "Q07": [
+          {
+            "text": "At the next planning meeting, ask explicitly for suggestions and concerns about priorities, and capture every comment in shared notes.",
+            "habit": "Ask the team for their input explicitly",
+            "citations": [
+              "TD-C9-a",
+              "TD-C9-b",
+              "TD-C9-d"
+            ]
+          },
+          {
+            "text": "Within one week of collecting input, post what was tried, deferred, or not pursued, with brief reasons for each item.",
+            "habit": "Report back what was done with it, or why not",
+            "citations": [
+              "TD-C9-b",
+              "TD-C9-c"
+            ]
+          }
+        ]
+      },
+      "dropped": [],
+      "citations": {
+        "PF-F4-a": "Kluger & DeNisi (1996), p.273, Table 2, Correct solution row",
+        "PF-F4-b": "Kluger & DeNisi (1996), p.268, left column, 2nd paragraph",
+        "TD-C9-a": "Detert & Burris (2007), Study 1 results p.873 and p.876; Study 2 results p.879; discussion p.880",
+        "TD-C9-b": "Detert & Burris (2007), definition p.871; managerial implications p.882",
+        "TD-C9-c": "Morrison (2014), p.182",
+        "TD-C9-d": "Edmondson (1999), results pp.365 to 368, Tables 4 to 6; appendix p.382",
+        "W31-7": "Gallup, Five Questions You Must Ask Your Team, 2013-05-30"
+      },
+      "seconds": 12.2
+    },
+    {
+      "team": "Engineering Platform",
+      "candidates": [
+        "Recognition for good work",
+        "Talking about progress",
+        "Asking for and acting on input"
+      ],
+      "ideas": {
+        "Q04": [
+          {
+            "text": "In weekly updates, include one sentence recognizing a recent task completed well and why it mattered.",
+            "habit": "Praise the specific work, not the person",
+            "citations": [
+              "W04-2",
+              "W10-9",
+              "PF-F1-b"
+            ]
+          },
+          {
+            "text": "At each demo or review, note one concrete contribution and the result it produced, avoiding labels about the contributor.",
+            "habit": "Praise the specific work, not the person",
+            "citations": [
+              "PF-F1-b",
+              "PF-F1-c",
+              "W10-8"
+            ]
+          }
+        ],
+        "Q11": [
+          {
+            "text": "When assigning work, record the next check-in date or milestone in the ticket before work starts.",
+            "habit": "Set a check-in point when assigning work",
+            "citations": [
+              "TI-D5-a",
+              "TI-D5-b"
+            ]
+          },
+          {
+            "text": "At each check-in, compare current progress with the stated goal or the last reviewed result in one sentence.",
+            "habit": "Compare progress with the goal or the last result",
+            "citations": [
+              "PF-F3-a",
+              "PF-F3-b",
+              "PF-F3-e"
+            ]
+          }
+        ],
+        "Q07": [
+          {
+            "text": "At each retrospective, ask the team for one change to try and one practice to keep.",
+            "habit": "Ask the team for their input explicitly",
+            "citations": [
+              "TD-C9-a",
+              "TD-C9-b"
+            ]
+          },
+          {
+            "text": "Within one week after collecting input, post what was adopted, deferred, or declined, with a brief reason for each item.",
+            "habit": "Report back what was done with it, or why not",
+            "citations": [
+              "TD-C9-b",
+              "TD-C9-c"
+            ]
+          }
+        ]
+      },
+      "dropped": [],
+      "citations": {
+        "PF-F1-b": "Kluger & DeNisi (1996), p.273, Table 2, Praise row",
+        "PF-F1-c": "Su & Jiang (2023), p.4, Sample and procedure and Measures; p.5, Table 3",
+        "PF-F3-a": "Locke & Latham (2002), p.708, right column, Feedback section, 1st paragraph",
+        "PF-F3-b": "Kluger & DeNisi (1996), p.273, Table 2, Velocity row",
+        "PF-F3-e": "Alvero, Bucklin, & Austin (2001), Table 4, p.19",
+        "TD-C9-a": "Detert & Burris (2007), Study 1 results p.873 and p.876; Study 2 results p.879; discussion p.880",
+        "TD-C9-b": "Detert & Burris (2007), definition p.871; managerial implications p.882",
+        "TD-C9-c": "Morrison (2014), p.182",
+        "TI-D5-a": "Locke & Latham (2002), p.708, right column, Feedback section, 1st paragraph",
+        "TI-D5-b": "Neubert (1998), Table 1, p.329",
+        "W04-2": "Gallup, A Great Manager's Most Important Habit, 2023-05-29",
+        "W10-8": "Gallup, How to Measure Employee Engagement With the Q12, 2021-10-22",
+        "W10-9": "Gallup, How to Measure Employee Engagement With the Q12, 2021-10-22"
+      },
+      "seconds": 15.0
+    },
+    {
+      "team": "Engineering Security",
+      "candidates": [
+        "Knowing what is expected",
+        "Asking for and acting on input",
+        "Recognition for good work"
+      ],
+      "ideas": {
+        "Q01": [
+          {
+            "text": "Before starting each sprint item, add a 'done means' note with 2-3 observable acceptance points.",
+            "habit": "Say exactly what a finished piece of work looks like",
+            "citations": [
+              "TI-D1-a",
+              "TI-D1-c",
+              "W17-8"
+            ]
+          },
+          {
+            "text": "When work is assigned, record one calendar due date in the ticket before discussion ends.",
+            "habit": "Give a clear due date",
+            "citations": [
+              "TI-D2-a",
+              "TI-D2-c",
+              "W13-2"
+            ]
+          }
+        ],
+        "Q07": [
+          {
+            "text": "Reserve five minutes in each retro to ask, 'What should we start, stop, or keep?' and log every suggestion.",
+            "habit": "Ask the team for their input explicitly",
+            "citations": [
+              "TD-C9-a",
+              "TD-C9-b",
+              "TD-C9-d"
+            ]
+          },
+          {
+            "text": "At the next team meeting, review last month's suggestions and mark each done, not now, or not feasible with a brief reason.",
+            "habit": "Report back what was done with it, or why not",
+            "citations": [
+              "TD-C9-b",
+              "TD-C9-c"
+            ]
+          }
+        ],
+        "Q04": [
+          {
+            "text": "In each weekly sync, share one recent example of good work and name the task or behavior that helped.",
+            "habit": "Praise the specific work, not the person",
+            "citations": [
+              "PF-F1-b",
+              "PF-F1-c",
+              "W04-4"
+            ]
+          },
+          {
+            "text": "When closing a completed item, add one sentence in writing on what was done well and why it mattered.",
+            "habit": "Praise the specific work, not the person",
+            "citations": [
+              "PF-F1-b",
+              "PF-F1-c",
+              "W10-9"
+            ]
+          }
+        ]
+      },
+      "dropped": [],
+      "citations": {
+        "PF-F1-b": "Kluger & DeNisi (1996), p.273, Table 2, Praise row",
+        "PF-F1-c": "Su & Jiang (2023), p.4, Sample and procedure and Measures; p.5, Table 3",
+        "TD-C9-a": "Detert & Burris (2007), Study 1 results p.873 and p.876; Study 2 results p.879; discussion p.880",
+        "TD-C9-b": "Detert & Burris (2007), definition p.871; managerial implications p.882",
+        "TD-C9-c": "Morrison (2014), p.182",
+        "TD-C9-d": "Edmondson (1999), results pp.365 to 368, Tables 4 to 6; appendix p.382",
+        "TI-D1-a": "Locke & Latham (2002), p.706, left column, 2nd paragraph",
+        "TI-D1-c": "Kleingeld, van Mierlo, & Arends (2011), p.1294, Table 2; p.1295, Table 3; p.1293",
+        "TI-D2-a": "Locke & Latham (2002), p.705, right column, 2nd paragraph",
+        "TI-D2-c": "Hanke, Alikaj, & Patel (2022), p.126, section 2.1, 4th paragraph; p.127, section 2.2, 4th paragraph",
+        "W04-4": "Gallup, A Great Manager's Most Important Habit, 2023-05-29",
+        "W10-9": "Gallup, How to Measure Employee Engagement With the Q12, 2021-10-22",
+        "W13-2": "Gallup, Many Employees Don't Know What's Expected of Them at Work, 2015-10-13",
+        "W17-8": "Gallup, What to Do With Employee Survey Results, 2006-08-10"
+      },
+      "seconds": 12.9
+    },
+    {
+      "team": "Finance Audit",
+      "candidates": [
+        "Talking about progress"
+      ],
+      "ideas": {
+        "Q11": [
+          {
+            "text": "When assigning each audit task, add a calendar check-in date before work starts.",
+            "habit": "Set a check-in point when assigning work",
+            "citations": [
+              "TI-D5-a",
+              "PF-F3-a"
+            ]
+          },
+          {
+            "text": "In weekly reviews, note each task's status against its target or the previous review's status.",
+            "habit": "Compare progress with the goal or the last result",
+            "citations": [
+              "TI-D5-b",
+              "PF-F3-b"
+            ]
+          }
+        ]
+      },
+      "dropped": [],
+      "citations": {
+        "PF-F3-a": "Locke & Latham (2002), p.708, right column, Feedback section, 1st paragraph",
+        "PF-F3-b": "Kluger & DeNisi (1996), p.273, Table 2, Velocity row",
+        "TI-D5-a": "Locke & Latham (2002), p.708, right column, Feedback section, 1st paragraph",
+        "TI-D5-b": "Neubert (1998), Table 1, p.329"
+      },
+      "seconds": 5.2
+    },
+    {
+      "team": "Finance Payables",
+      "candidates": [],
+      "ideas": {},
+      "dropped": [],
+      "citations": {},
+      "seconds": 0.1
+    },
+    {
+      "team": "Finance Planning FPandA",
+      "candidates": [],
+      "ideas": {},
+      "dropped": [],
+      "citations": {},
+      "seconds": 0.1
+    },
+    {
+      "team": "Finance Receivables",
+      "candidates": [],
+      "ideas": {},
+      "dropped": [],
+      "citations": {},
+      "seconds": 0.1
+    },
+    {
+      "team": "Operations Dispatch",
+      "candidates": [
+        "Having the information and tools to do the work",
+        "Talking about progress",
+        "Knowing what is expected"
+      ],
+      "ideas": {
+        "Q02": [
+          {
+            "text": "Create and pin a dispatch help guide showing where key procedures, tools, and help contacts are found, then review it in a team huddle.",
+            "habit": "Point people to the information, tools, or person who can help",
+            "citations": [
+              "TI-D4-e",
+              "W10-4"
+            ]
+          },
+          {
+            "text": "Add a standard 'where to get help' section to each new process update before sharing it.",
+            "habit": "Point people to the information, tools, or person who can help",
+            "citations": [
+              "W17-8",
+              "TI-D4-d"
+            ]
+          }
+        ],
+        "Q11": [
+          {
+            "text": "When assigning work, add the next check-in date to the task card before closing the conversation.",
+            "habit": "Set a check-in point when assigning work",
+            "citations": [
+              "TI-D5-a",
+              "TI-D5-b"
+            ]
+          },
+          {
+            "text": "During each huddle, compare one active task's current status with its target or last result and note the difference.",
+            "habit": "Compare progress with the goal or the last result",
+            "citations": [
+              "PF-F3-a",
+              "PF-F3-b"
+            ]
+          }
+        ],
+        "Q01": [
+          {
+            "text": "Add a 'done looks like' checklist to each recurring dispatch task before work starts.",
+            "habit": "Say exactly what a finished piece of work looks like",
+            "citations": [
+              "TI-D1-a",
+              "W13-2"
+            ]
+          },
+          {
+            "text": "For each new request, record a calendar due date in the shared tracker before accepting it.",
+            "habit": "Give a clear due date",
+            "citations": [
+              "TI-D2-a",
+              "W17-8"
+            ]
+          }
+        ]
+      },
+      "dropped": [],
+      "citations": {
+        "PF-F3-a": "Locke & Latham (2002), p.708, right column, Feedback section, 1st paragraph",
+        "PF-F3-b": "Kluger & DeNisi (1996), p.273, Table 2, Velocity row",
+        "TI-D1-a": "Locke & Latham (2002), p.706, left column, 2nd paragraph",
+        "TI-D2-a": "Locke & Latham (2002), p.705, right column, 2nd paragraph",
+        "TI-D4-d": "Gilboa, Shirom, Fried, & Cooper (2008), p.231; Table 1, pp.240-241; p.244",
+        "TI-D4-e": "Alvero, Bucklin, & Austin (2001), Table 3, p.17",
+        "TI-D5-a": "Locke & Latham (2002), p.708, right column, Feedback section, 1st paragraph",
+        "TI-D5-b": "Neubert (1998), Table 1, p.329",
+        "W10-4": "Gallup, How to Measure Employee Engagement With the Q12, 2021-10-22",
+        "W13-2": "Gallup, Many Employees Don't Know What's Expected of Them at Work, 2015-10-13",
+        "W17-8": "Gallup, What to Do With Employee Survey Results, 2006-08-10"
+      },
+      "seconds": 10.9
+    },
+    {
+      "team": "Operations Fleet",
+      "candidates": [
+        "Talking about progress",
+        "Encouragement to grow",
+        "Asking for and acting on input"
+      ],
+      "ideas": {
+        "Q11": [
+          {
+            "text": "When assigning work, add a check-in date and expected progress update to the task note.",
+            "habit": "Set a check-in point when assigning work",
+            "citations": [
+              "TI-D5-a",
+              "PF-F3-a"
+            ]
+          },
+          {
+            "text": "At each check-in, compare current progress with the goal or last result in one recorded sentence.",
+            "habit": "Compare progress with the goal or the last result",
+            "citations": [
+              "PF-F3-b",
+              "PF-F3-e"
+            ]
+          }
+        ],
+        "Q06": [
+          {
+            "text": "For one recent task, record one specific gap from the ideal and one concrete next step to try.",
+            "habit": "Give a concrete next step for improving",
+            "citations": [
+              "W31-7",
+              "PF-F4-b"
+            ]
+          },
+          {
+            "text": "After a completed task, add one concrete next step to the notes, using a previous successful example as reference.",
+            "habit": "Give a concrete next step for improving",
+            "citations": [
+              "W31-7",
+              "PF-F4-a"
+            ]
+          }
+        ],
+        "Q07": [
+          {
+            "text": "In the next meeting, ask explicitly for input on one process issue and capture every suggestion in shared notes.",
+            "habit": "Ask the team for their input explicitly",
+            "citations": [
+              "TD-C9-b",
+              "TD-C9-d"
+            ]
+          },
+          {
+            "text": "Within one week of collecting input, post what was adopted, deferred, or not used, with a brief reason for each.",
+            "habit": "Report back what was done with it, or why not",
+            "citations": [
+              "TD-C9-b",
+              "TD-C9-c"
+            ]
+          }
+        ]
+      },
+      "dropped": [],
+      "citations": {
+        "PF-F3-a": "Locke & Latham (2002), p.708, right column, Feedback section, 1st paragraph",
+        "PF-F3-b": "Kluger & DeNisi (1996), p.273, Table 2, Velocity row",
+        "PF-F3-e": "Alvero, Bucklin, & Austin (2001), Table 4, p.19",
+        "PF-F4-a": "Kluger & DeNisi (1996), p.273, Table 2, Correct solution row",
+        "PF-F4-b": "Kluger & DeNisi (1996), p.268, left column, 2nd paragraph",
+        "TD-C9-b": "Detert & Burris (2007), definition p.871; managerial implications p.882",
+        "TD-C9-c": "Morrison (2014), p.182",
+        "TD-C9-d": "Edmondson (1999), results pp.365 to 368, Tables 4 to 6; appendix p.382",
+        "TI-D5-a": "Locke & Latham (2002), p.708, right column, Feedback section, 1st paragraph",
+        "W31-7": "Gallup, Five Questions You Must Ask Your Team, 2013-05-30"
+      },
+      "seconds": 13.6
+    },
+    {
+      "team": "Operations Planning",
+      "candidates": [
+        "Recognition for good work",
+        "Encouragement to grow"
+      ],
+      "ideas": {
+        "Q04": [
+          {
+            "text": "In each weekly huddle, include one recognition example naming the completed task and why it mattered.",
+            "habit": "Praise the specific work, not the person",
+            "citations": [
+              "W10-9",
+              "PF-F1-b"
+            ]
+          },
+          {
+            "text": "At each retrospective, record two examples of recent work done well, describing the action and contribution.",
+            "habit": "Praise the specific work, not the person",
+            "citations": [
+              "W10-8",
+              "PF-F1-c"
+            ]
+          }
+        ],
+        "Q06": [
+          {
+            "text": "At weekly reviews, note one gap from the ideal process and one concrete next step to try next week.",
+            "habit": "Give a concrete next step for improving",
+            "citations": [
+              "W31-7",
+              "PF-F4-b"
+            ]
+          },
+          {
+            "text": "After each review of a recurring issue, write one concrete next step to test in the next cycle.",
+            "habit": "Give a concrete next step for improving",
+            "citations": [
+              "PF-F4-a",
+              "PF-F4-c"
+            ]
+          }
+        ]
+      },
+      "dropped": [],
+      "citations": {
+        "PF-F1-b": "Kluger & DeNisi (1996), p.273, Table 2, Praise row",
+        "PF-F1-c": "Su & Jiang (2023), p.4, Sample and procedure and Measures; p.5, Table 3",
+        "PF-F4-a": "Kluger & DeNisi (1996), p.273, Table 2, Correct solution row",
+        "PF-F4-b": "Kluger & DeNisi (1996), p.268, left column, 2nd paragraph",
+        "PF-F4-c": "Li, Liu, & Sun (2026), p.3, overview of supervisor developmental feedback; p.8, Table 1; p.9",
+        "W10-8": "Gallup, How to Measure Employee Engagement With the Q12, 2021-10-22",
+        "W10-9": "Gallup, How to Measure Employee Engagement With the Q12, 2021-10-22",
+        "W31-7": "Gallup, Five Questions You Must Ask Your Team, 2013-05-30"
+      },
+      "seconds": 10.9
+    },
+    {
+      "team": "Operations Quality",
+      "candidates": [
+        "Having the information and tools to do the work",
+        "Encouragement to grow",
+        "Talking about progress"
+      ],
+      "ideas": {
+        "Q02": [
+          {
+            "text": "Create a shared \"where to find it\" page linking core procedures, tools, and help contacts; review missing items in the next action-planning check-in.",
+            "habit": "Point people to the information, tools, or person who can help",
+            "citations": [
+              "TI-D4-e",
+              "W17-8"
+            ]
+          },
+          {
+            "text": "For recurring tasks, add a header linking the procedure, required tool, and help contact before work starts.",
+            "habit": "Point people to the information, tools, or person who can help",
+            "citations": [
+              "W10-4",
+              "W17-8"
+            ]
+          }
+        ],
+        "Q06": [
+          {
+            "text": "When reviewing work, note one gap from the agreed ideal and record one specific next step to try before the next review.",
+            "habit": "Give a concrete next step for improving",
+            "citations": [
+              "W31-7",
+              "PF-F4-a"
+            ]
+          },
+          {
+            "text": "End each development discussion by writing one observable practice change, with an example of what better would look like.",
+            "habit": "Give a concrete next step for improving",
+            "citations": [
+              "PF-F4-b",
+              "W31-7"
+            ]
+          }
+        ],
+        "Q11": [
+          {
+            "text": "When assigning work, write the next check-in date and what progress update will be reviewed.",
+            "habit": "Set a check-in point when assigning work",
+            "citations": [
+              "TI-D5-a",
+              "PF-F3-a"
+            ]
+          },
+          {
+            "text": "In each check-in, compare current progress with the goal or the last result using one agreed measure.",
+            "habit": "Compare progress with the goal or the last result",
+            "citations": [
+              "TI-D5-b",
+              "PF-F3-e"
+            ]
+          }
+        ]
+      },
+      "dropped": [],
+      "citations": {
+        "PF-F3-a": "Locke & Latham (2002), p.708, right column, Feedback section, 1st paragraph",
+        "PF-F3-e": "Alvero, Bucklin, & Austin (2001), Table 4, p.19",
+        "PF-F4-a": "Kluger & DeNisi (1996), p.273, Table 2, Correct solution row",
+        "PF-F4-b": "Kluger & DeNisi (1996), p.268, left column, 2nd paragraph",
+        "TI-D4-e": "Alvero, Bucklin, & Austin (2001), Table 3, p.17",
+        "TI-D5-a": "Locke & Latham (2002), p.708, right column, Feedback section, 1st paragraph",
+        "TI-D5-b": "Neubert (1998), Table 1, p.329",
+        "W10-4": "Gallup, How to Measure Employee Engagement With the Q12, 2021-10-22",
+        "W17-8": "Gallup, What to Do With Employee Survey Results, 2006-08-10",
+        "W31-7": "Gallup, Five Questions You Must Ask Your Team, 2013-05-30"
+      },
+      "seconds": 14.7
+    },
+    {
+      "team": "Operations Warehouse",
+      "candidates": [
+        "Talking about progress",
+        "Knowing what is expected",
+        "Having the information and tools to do the work"
+      ],
+      "ideas": {
+        "Q11": [
+          {
+            "text": "When assigning each task this week, include a check-in date or time in the task note.",
+            "habit": "Set a check-in point when assigning work",
+            "citations": [
+              "TI-D5-a",
+              "PF-F3-a"
+            ]
+          },
+          {
+            "text": "During weekly huddles, compare active work with its stated goal or the last recorded result.",
+            "habit": "Compare progress with the goal or the last result",
+            "citations": [
+              "PF-F3-a",
+              "PF-F3-b"
+            ]
+          }
+        ],
+        "Q01": [
+          {
+            "text": "Add a brief “finished looks like” checklist to each new task request before work starts.",
+            "habit": "Say exactly what a finished piece of work looks like",
+            "citations": [
+              "TI-D1-a",
+              "W17-8"
+            ]
+          },
+          {
+            "text": "Write a specific calendar due date on each new task request before sending it.",
+            "habit": "Give a clear due date",
+            "citations": [
+              "TI-D2-a",
+              "W13-2"
+            ]
+          }
+        ],
+        "Q02": [
+          {
+            "text": "Add a “help links or contacts” line to each new work request.",
+            "habit": "Point people to the information, tools, or person who can help",
+            "citations": [
+              "W10-4",
+              "W17-8"
+            ]
+          },
+          {
+            "text": "At shift start, note missing information or tools and where the team can get them.",
+            "habit": "Point people to the information, tools, or person who can help",
+            "citations": [
+              "TI-D4-d",
+              "W10-4"
+            ]
+          }
+        ]
+      },
+      "dropped": [],
+      "citations": {
+        "PF-F3-a": "Locke & Latham (2002), p.708, right column, Feedback section, 1st paragraph",
+        "PF-F3-b": "Kluger & DeNisi (1996), p.273, Table 2, Velocity row",
+        "TI-D1-a": "Locke & Latham (2002), p.706, left column, 2nd paragraph",
+        "TI-D2-a": "Locke & Latham (2002), p.705, right column, 2nd paragraph",
+        "TI-D4-d": "Gilboa, Shirom, Fried, & Cooper (2008), p.231; Table 1, pp.240-241; p.244",
+        "TI-D5-a": "Locke & Latham (2002), p.708, right column, Feedback section, 1st paragraph",
+        "W10-4": "Gallup, How to Measure Employee Engagement With the Q12, 2021-10-22",
+        "W13-2": "Gallup, Many Employees Don't Know What's Expected of Them at Work, 2015-10-13",
+        "W17-8": "Gallup, What to Do With Employee Survey Results, 2006-08-10"
+      },
+      "seconds": 7.8
+    },
+    {
+      "team": "People Benefits",
+      "candidates": [
+        "Recognition for good work"
+      ],
+      "ideas": {
+        "Q04": [
+          {
+            "text": "At each weekly team meeting, share one recent example of good work and state what was done and why it mattered.",
+            "habit": "Praise the specific work, not the person",
+            "citations": [
+              "W10-9",
+              "W04-2",
+              "PF-F1-b"
+            ]
+          },
+          {
+            "text": "In chat or standup, post recognition within one week using this format: task completed, evidence of quality, and impact; avoid labels about the person.",
+            "habit": "Praise the specific work, not the person",
+            "citations": [
+              "W10-9",
+              "W10-8",
+              "PF-F1-b"
+            ]
+          }
+        ]
+      },
+      "dropped": [],
+      "citations": {
+        "PF-F1-b": "Kluger & DeNisi (1996), p.273, Table 2, Praise row",
+        "W04-2": "Gallup, A Great Manager's Most Important Habit, 2023-05-29",
+        "W10-8": "Gallup, How to Measure Employee Engagement With the Q12, 2021-10-22",
+        "W10-9": "Gallup, How to Measure Employee Engagement With the Q12, 2021-10-22"
+      },
+      "seconds": 5.0
+    },
+    {
+      "team": "People HR Operations",
+      "candidates": [
+        "Knowing what is expected",
+        "Asking for and acting on input"
+      ],
+      "ideas": {
+        "Q01": [
+          {
+            "text": "Before starting each new task, add a done definition with 2–3 observable checks.",
+            "habit": "Say exactly what a finished piece of work looks like",
+            "citations": [
+              "TI-D1-a",
+              "W13-2"
+            ]
+          },
+          {
+            "text": "When assigning each task this week, include one calendar due date in the task record.",
+            "habit": "Give a clear due date",
+            "citations": [
+              "TI-D2-a",
+              "W17-8"
+            ]
+          }
+        ],
+        "Q07": [
+          {
+            "text": "In the next team meeting, ask for input on one process change and pause for comments.",
+            "habit": "Ask the team for their input explicitly",
+            "citations": [
+              "TD-C9-a",
+              "TD-C9-d"
+            ]
+          },
+          {
+            "text": "When collecting input, state whether ideas will be tested, decided later, or parked for review.",
+            "habit": "Say what you will do with the input",
+            "citations": [
+              "TD-C9-b",
+              "TD-C9-c"
+            ]
+          }
+        ]
+      },
+      "dropped": [],
+      "citations": {
+        "TD-C9-a": "Detert & Burris (2007), Study 1 results p.873 and p.876; Study 2 results p.879; discussion p.880",
+        "TD-C9-b": "Detert & Burris (2007), definition p.871; managerial implications p.882",
+        "TD-C9-c": "Morrison (2014), p.182",
+        "TD-C9-d": "Edmondson (1999), results pp.365 to 368, Tables 4 to 6; appendix p.382",
+        "TI-D1-a": "Locke & Latham (2002), p.706, left column, 2nd paragraph",
+        "TI-D2-a": "Locke & Latham (2002), p.705, right column, 2nd paragraph",
+        "W13-2": "Gallup, Many Employees Don't Know What's Expected of Them at Work, 2015-10-13",
+        "W17-8": "Gallup, What to Do With Employee Survey Results, 2006-08-10"
+      },
+      "seconds": 15.4
+    },
+    {
+      "team": "People Learning",
+      "candidates": [
+        "Talking about progress",
+        "Encouragement to grow",
+        "Recognition for good work"
+      ],
+      "ideas": {
+        "Q11": [
+          {
+            "text": "When assigning work, add a check-in date and update channel before closing the task.",
+            "habit": "Set a check-in point when assigning work",
+            "citations": [
+              "TI-D5-a",
+              "TI-D5-c"
+            ]
+          },
+          {
+            "text": "At each check-in, record progress against the goal or last result in one sentence.",
+            "habit": "Compare progress with the goal or the last result",
+            "citations": [
+              "PF-F3-a",
+              "PF-F3-b"
+            ]
+          }
+        ],
+        "Q06": [
+          {
+            "text": "End each growth discussion by writing one next step to try before the next check-in.",
+            "habit": "Give a concrete next step for improving",
+            "citations": [
+              "PF-F4-a",
+              "PF-F4-b"
+            ]
+          },
+          {
+            "text": "After reviewing a gap from the ideal, note one best practice to repeat and one next improvement step.",
+            "habit": "Give a concrete next step for improving",
+            "citations": [
+              "W31-7",
+              "PF-F4-c"
+            ]
+          }
+        ],
+        "Q04": [
+          {
+            "text": "In each recognition message, name the work completed and why it mattered; avoid personality labels.",
+            "habit": "Praise the specific work, not the person",
+            "citations": [
+              "PF-F1-b",
+              "W10-9"
+            ]
+          },
+          {
+            "text": "During the weekly check-in, share two examples of recent good work and why they mattered, not personal traits.",
+            "habit": "Praise the specific work, not the person",
+            "citations": [
+              "PF-F1-c",
+              "W04-4"
+            ]
+          }
+        ]
+      },
+      "dropped": [],
+      "citations": {
+        "PF-F1-b": "Kluger & DeNisi (1996), p.273, Table 2, Praise row",
+        "PF-F1-c": "Su & Jiang (2023), p.4, Sample and procedure and Measures; p.5, Table 3",
+        "PF-F3-a": "Locke & Latham (2002), p.708, right column, Feedback section, 1st paragraph",
+        "PF-F3-b": "Kluger & DeNisi (1996), p.273, Table 2, Velocity row",
+        "PF-F4-a": "Kluger & DeNisi (1996), p.273, Table 2, Correct solution row",
+        "PF-F4-b": "Kluger & DeNisi (1996), p.268, left column, 2nd paragraph",
+        "PF-F4-c": "Li, Liu, & Sun (2026), p.3, overview of supervisor developmental feedback; p.8, Table 1; p.9",
+        "TI-D5-a": "Locke & Latham (2002), p.708, right column, Feedback section, 1st paragraph",
+        "TI-D5-c": "Sleiman et al. (2020), Table 4",
+        "W04-4": "Gallup, A Great Manager's Most Important Habit, 2023-05-29",
+        "W10-9": "Gallup, How to Measure Employee Engagement With the Q12, 2021-10-22",
+        "W31-7": "Gallup, Five Questions You Must Ask Your Team, 2013-05-30"
+      },
+      "seconds": 11.7
+    },
+    {
+      "team": "People Recruiting",
+      "candidates": [
+        "Knowing what is expected",
+        "Recognition for good work",
+        "Encouragement to grow"
+      ],
+      "ideas": {
+        "Q01": [
+          {
+            "text": "For each new task, add a completion checklist with 2–4 observable criteria showing what finished work looks like.",
+            "habit": "Say exactly what a finished piece of work looks like",
+            "citations": [
+              "TI-D1-a",
+              "W17-8",
+              "W13-2"
+            ]
+          },
+          {
+            "text": "Before work starts, write one calendar due date for the deliverable in the shared task tracker.",
+            "habit": "Give a clear due date",
+            "citations": [
+              "TI-D2-a",
+              "TI-D2-c",
+              "W17-8"
+            ]
+          }
+        ],
+        "Q04": [
+          {
+            "text": "Add a weekly agenda item: share one recognition note that names the completed task and what was done well, not personal traits.",
+            "habit": "Praise the specific work, not the person",
+            "citations": [
+              "PF-F1-b",
+              "W10-9",
+              "W04-2"
+            ]
+          },
+          {
+            "text": "Add a recognition section to the channel; each post mentions the work delivered and why it mattered.",
+            "habit": "Praise the specific work, not the person",
+            "citations": [
+              "PF-F1-c",
+              "W10-8",
+              "W10-9"
+            ]
+          }
+        ],
+        "Q06": [
+          {
+            "text": "After feedback discussions, record one next step that starts with a verb and describes the improved behavior to try.",
+            "habit": "Give a concrete next step for improving",
+            "citations": [
+              "PF-F4-b",
+              "W31-7"
+            ]
+          },
+          {
+            "text": "After identifying a gap, write one next step plus one example of the desired approach.",
+            "habit": "Give a concrete next step for improving",
+            "citations": [
+              "PF-F4-a",
+              "PF-F4-c",
+              "W31-7"
+            ]
+          }
+        ]
+      },
+      "dropped": [],
+      "citations": {
+        "PF-F1-b": "Kluger & DeNisi (1996), p.273, Table 2, Praise row",
+        "PF-F1-c": "Su & Jiang (2023), p.4, Sample and procedure and Measures; p.5, Table 3",
+        "PF-F4-a": "Kluger & DeNisi (1996), p.273, Table 2, Correct solution row",
+        "PF-F4-b": "Kluger & DeNisi (1996), p.268, left column, 2nd paragraph",
+        "PF-F4-c": "Li, Liu, & Sun (2026), p.3, overview of supervisor developmental feedback; p.8, Table 1; p.9",
+        "TI-D1-a": "Locke & Latham (2002), p.706, left column, 2nd paragraph",
+        "TI-D2-a": "Locke & Latham (2002), p.705, right column, 2nd paragraph",
+        "TI-D2-c": "Hanke, Alikaj, & Patel (2022), p.126, section 2.1, 4th paragraph; p.127, section 2.2, 4th paragraph",
+        "W04-2": "Gallup, A Great Manager's Most Important Habit, 2023-05-29",
+        "W10-8": "Gallup, How to Measure Employee Engagement With the Q12, 2021-10-22",
+        "W10-9": "Gallup, How to Measure Employee Engagement With the Q12, 2021-10-22",
+        "W13-2": "Gallup, Many Employees Don't Know What's Expected of Them at Work, 2015-10-13",
+        "W17-8": "Gallup, What to Do With Employee Survey Results, 2006-08-10",
+        "W31-7": "Gallup, Five Questions You Must Ask Your Team, 2013-05-30"
+      },
+      "seconds": 14.3
+    },
+    {
+      "team": "Sales Enterprise",
+      "candidates": [],
+      "ideas": {},
+      "dropped": [],
+      "citations": {},
+      "seconds": 0.1
+    },
+    {
+      "team": "Sales Inside",
+      "candidates": [
+        "Knowing what is expected",
+        "Recognition for good work",
+        "Encouragement to grow"
+      ],
+      "ideas": {
+        "Q01": [
+          {
+            "text": "Before starting shared tasks, write a \"finished looks like\" checklist with deliverable contents and acceptance points.",
+            "habit": "Say exactly what a finished piece of work looks like",
+            "citations": [
+              "TI-D1-a",
+              "W17-8",
+              "W13-2"
+            ]
+          },
+          {
+            "text": "When agreeing team tasks, record a calendar due date beside each item in the shared tracker.",
+            "habit": "Give a clear due date",
+            "citations": [
+              "TI-D2-a",
+              "TI-D2-c",
+              "W17-8"
+            ]
+          }
+        ],
+        "Q04": [
+          {
+            "text": "In each standup, share one recent example of completed work and state what was done well and why it mattered.",
+            "habit": "Praise the specific work, not the person",
+            "citations": [
+              "PF-F1-c",
+              "W10-9",
+              "W04-2"
+            ]
+          },
+          {
+            "text": "Add a weekly recognition note in the team channel that names the specific action or result being appreciated.",
+            "habit": "Praise the specific work, not the person",
+            "citations": [
+              "PF-F1-b",
+              "W10-8",
+              "W04-4"
+            ]
+          }
+        ],
+        "Q06": [
+          {
+            "text": "After reviewing work, add one concrete next step to improve the next version in the task comments.",
+            "habit": "Give a concrete next step for improving",
+            "citations": [
+              "PF-F4-a",
+              "PF-F4-b"
+            ]
+          },
+          {
+            "text": "In weekly reviews, note the current state, the ideal example, and one next practice step for the coming week.",
+            "habit": "Give a concrete next step for improving",
+            "citations": [
+              "W31-7",
+              "PF-F4-b"
+            ]
+          }
+        ]
+      },
+      "dropped": [],
+      "citations": {
+        "PF-F1-b": "Kluger & DeNisi (1996), p.273, Table 2, Praise row",
+        "PF-F1-c": "Su & Jiang (2023), p.4, Sample and procedure and Measures; p.5, Table 3",
+        "PF-F4-a": "Kluger & DeNisi (1996), p.273, Table 2, Correct solution row",
+        "PF-F4-b": "Kluger & DeNisi (1996), p.268, left column, 2nd paragraph",
+        "TI-D1-a": "Locke & Latham (2002), p.706, left column, 2nd paragraph",
+        "TI-D2-a": "Locke & Latham (2002), p.705, right column, 2nd paragraph",
+        "TI-D2-c": "Hanke, Alikaj, & Patel (2022), p.126, section 2.1, 4th paragraph; p.127, section 2.2, 4th paragraph",
+        "W04-2": "Gallup, A Great Manager's Most Important Habit, 2023-05-29",
+        "W04-4": "Gallup, A Great Manager's Most Important Habit, 2023-05-29",
+        "W10-8": "Gallup, How to Measure Employee Engagement With the Q12, 2021-10-22",
+        "W10-9": "Gallup, How to Measure Employee Engagement With the Q12, 2021-10-22",
+        "W13-2": "Gallup, Many Employees Don't Know What's Expected of Them at Work, 2015-10-13",
+        "W17-8": "Gallup, What to Do With Employee Survey Results, 2006-08-10",
+        "W31-7": "Gallup, Five Questions You Must Ask Your Team, 2013-05-30"
+      },
+      "seconds": 13.0
+    },
+    {
+      "team": "Sales Midmarket",
+      "candidates": [
+        "Encouragement to grow",
+        "Having the information and tools to do the work"
+      ],
+      "ideas": {
+        "Q06": [
+          {
+            "text": "End each deal review by recording one concrete next step to improve the next similar pitch.",
+            "habit": "Give a concrete next step for improving",
+            "citations": [
+              "PF-F4-c",
+              "PF-F4-a"
+            ]
+          },
+          {
+            "text": "In retrospectives, compare current practice with ideal practice and log one next-step experiment for growth on the board.",
+            "habit": "Give a concrete next step for improving",
+            "citations": [
+              "W31-7",
+              "PF-F4-b"
+            ]
+          }
+        ],
+        "Q02": [
+          {
+            "text": "For each blocker raised, add a link to a relevant guide, tool, or support contact in the tracker.",
+            "habit": "Point people to the information, tools, or person who can help",
+            "citations": [
+              "W17-8",
+              "W10-4"
+            ]
+          },
+          {
+            "text": "Review a shared resource map in the weekly huddle and update missing links, tools, or support contacts.",
+            "habit": "Point people to the information, tools, or person who can help",
+            "citations": [
+              "TI-D4-e",
+              "W17-8"
+            ]
+          }
+        ]
+      },
+      "dropped": [],
+      "citations": {
+        "PF-F4-a": "Kluger & DeNisi (1996), p.273, Table 2, Correct solution row",
+        "PF-F4-b": "Kluger & DeNisi (1996), p.268, left column, 2nd paragraph",
+        "PF-F4-c": "Li, Liu, & Sun (2026), p.3, overview of supervisor developmental feedback; p.8, Table 1; p.9",
+        "TI-D4-e": "Alvero, Bucklin, & Austin (2001), Table 3, p.17",
+        "W10-4": "Gallup, How to Measure Employee Engagement With the Q12, 2021-10-22",
+        "W17-8": "Gallup, What to Do With Employee Survey Results, 2006-08-10",
+        "W31-7": "Gallup, Five Questions You Must Ask Your Team, 2013-05-30"
+      },
+      "seconds": 14.6
+    },
+    {
+      "team": "Sales Partners",
+      "candidates": [
+        "Encouragement to grow",
+        "Recognition for good work",
+        "Having the information and tools to do the work"
+      ],
+      "ideas": {
+        "Q06": [
+          {
+            "text": "When reviewing work, include one concrete next step to try before the next similar task.",
+            "habit": "Give a concrete next step for improving",
+            "citations": [
+              "PF-F4-a",
+              "PF-F4-c"
+            ]
+          },
+          {
+            "text": "In a monthly gap discussion, compare current work to an ideal example and write one next step for the next cycle.",
+            "habit": "Give a concrete next step for improving",
+            "citations": [
+              "W31-7",
+              "PF-F4-c"
+            ]
+          }
+        ],
+        "Q04": [
+          {
+            "text": "At each weekly huddle, share two examples of specific work done well and why it mattered.",
+            "habit": "Praise the specific work, not the person",
+            "citations": [
+              "PF-F1-b",
+              "W10-9"
+            ]
+          },
+          {
+            "text": "Each Friday, post one recognition note describing the task completed well, the useful detail, and why it helped.",
+            "habit": "Praise the specific work, not the person",
+            "citations": [
+              "PF-F1-c",
+              "W04-2"
+            ]
+          }
+        ],
+        "Q02": [
+          {
+            "text": "At each standup, log blockers and the tool, document, or helping role mentioned; review unresolved items weekly.",
+            "habit": "Point people to the information, tools, or person who can help",
+            "citations": [
+              "TI-D4-e",
+              "W17-8"
+            ]
+          },
+          {
+            "text": "Create a shared 'Where to get help' page with key tools, information links, and contact roles; check links monthly.",
+            "habit": "Point people to the information, tools, or person who can help",
+            "citations": [
+              "TI-D4-e",
+              "W10-4"
+            ]
+          }
+        ]
+      },
+      "dropped": [],
+      "citations": {
+        "PF-F1-b": "Kluger & DeNisi (1996), p.273, Table 2, Praise row",
+        "PF-F1-c": "Su & Jiang (2023), p.4, Sample and procedure and Measures; p.5, Table 3",
+        "PF-F4-a": "Kluger & DeNisi (1996), p.273, Table 2, Correct solution row",
+        "PF-F4-c": "Li, Liu, & Sun (2026), p.3, overview of supervisor developmental feedback; p.8, Table 1; p.9",
+        "TI-D4-e": "Alvero, Bucklin, & Austin (2001), Table 3, p.17",
+        "W04-2": "Gallup, A Great Manager's Most Important Habit, 2023-05-29",
+        "W10-4": "Gallup, How to Measure Employee Engagement With the Q12, 2021-10-22",
+        "W10-9": "Gallup, How to Measure Employee Engagement With the Q12, 2021-10-22",
+        "W17-8": "Gallup, What to Do With Employee Survey Results, 2006-08-10",
+        "W31-7": "Gallup, Five Questions You Must Ask Your Team, 2013-05-30"
+      },
+      "seconds": 14.1
+    }
+  ]
+}

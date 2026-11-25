@@ -25,3 +25,7 @@ presentation/~$*.pptx
 # React frontend
 frontend/node_modules/
 frontend/dist/
+
+# Gallup source PDFs: not redistributed in the public repo (DECISIONS.md H1)
+knowledge/gallup/source/
+knowledge/gallup/web_raw/

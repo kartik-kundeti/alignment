@@ -43,8 +43,8 @@ function ColorBlindToggle({ dark, className }: { dark?: boolean; className?: str
     <button type="button" role="switch" aria-checked={on} onClick={() => setColorBlind(!on)}
       title="Swap red and green for colours that are easier to tell apart with colour blindness" aria-label="Colour-blind friendly colours"
       className={cn('shrink-0 items-center gap-2 rounded-full px-3 py-2 text-sm font-medium whitespace-nowrap ring-1 transition-colors', on
-        ? (dark ? 'bg-white text-navy ring-white' : 'bg-navy text-white ring-navy')
-        : (dark ? 'text-white ring-white/30 hover:bg-white/10' : 'text-navy ring-navy/15 hover:bg-navy/5'), className)}>
+        ? (dark ? 'bg-white text-fg ring-white' : 'bg-navy text-white ring-navy')
+        : (dark ? 'text-white ring-white/30 hover:bg-white/10' : 'text-fg ring-navy/15 hover:bg-navy/5'), className)}>
       <Eye className="size-4" />
       <span className="sr-only xl:not-sr-only">Colour-blind friendly</span>
       <span className={cn('relative ml-1 inline-block h-4 w-7 rounded-full transition-colors', on ? 'bg-brand-gold' : dark ? 'bg-white/25' : 'bg-navy/15')}>
@@ -69,21 +69,21 @@ function Header() {
   const dark = home && !scrolled && !open
 
   return (
-    <header className={cn('fixed inset-x-0 top-0 z-50 transition-colors duration-300', dark ? 'bg-transparent text-white' : 'border-b border-navy/10 bg-white/85 text-navy backdrop-blur-xl')}>
+    <header className={cn('fixed inset-x-0 top-0 z-50 transition-colors duration-300', dark ? 'bg-transparent text-white' : 'border-b border-navy/10 bg-white/85 text-fg backdrop-blur-xl')}>
       <Container className="flex h-18 items-center gap-10">
         <Link to="/" className="flex items-center gap-2.5">
-          <Logo className={cn('size-8', dark ? 'text-white' : 'text-navy')} />
+          <Logo className={cn('size-8', dark ? 'text-white' : 'text-fg')} />
           <span className="text-[17px] font-semibold tracking-tight">CommsAlign</span>
         </Link>
         <nav className="hidden items-center gap-8 md:flex">
           {NAV.map((n) => (
-            <NavLink key={n.to} to={n.to} className={({ isActive }) => cn('relative text-sm font-medium whitespace-nowrap transition-opacity hover:opacity-100', isActive ? 'opacity-100' : 'opacity-70')}>
+            <NavLink key={n.to} to={n.to} className={({ isActive }) => cn('relative text-sm whitespace-nowrap transition-colors', isActive ? 'font-semibold' : 'font-normal underline-offset-8 hover:underline')}>
               {({ isActive }) => (<>{n.label}{isActive && <span className={cn('absolute -bottom-[25px] left-0 h-0.5 w-full', dark ? 'bg-brand-gold' : 'bg-brand-accent')} />}</>)}
             </NavLink>
           ))}
         </nav>
         <ColorBlindToggle dark={dark} className="ml-auto hidden md:inline-flex" />
-        <Link to="/message-coach" className={cn('hidden shrink-0 items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium whitespace-nowrap transition-colors md:inline-flex', dark ? 'bg-brand-gold text-navy hover:bg-white' : 'bg-navy text-white hover:bg-navy/90')}>
+        <Link to="/message-coach" className={cn('hidden shrink-0 items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium whitespace-nowrap transition-colors md:inline-flex', dark ? 'bg-brand-gold text-fg hover:bg-white' : 'bg-navy text-white hover:bg-navy/90')}>
           Review a message <ArrowRight className="size-4" />
         </Link>
         <button className="ml-auto md:hidden" onClick={() => setOpen(!open)} aria-label="Menu">{open ? <X /> : <Menu />}</button>
@@ -91,7 +91,7 @@ function Header() {
       {open && (
         <nav className="border-t border-navy/10 bg-white md:hidden">
           <Container className="flex flex-col py-3">
-            {NAV.map((n) => <NavLink key={n.to} to={n.to} className="py-3 text-base font-medium text-navy">{n.label}</NavLink>)}
+            {NAV.map((n) => <NavLink key={n.to} to={n.to} className="py-3 text-base font-medium text-fg">{n.label}</NavLink>)}
             <ColorBlindToggle className="my-3 inline-flex self-start" />
           </Container>
         </nav>
@@ -109,27 +109,27 @@ function Footer() {
             <Logo className="size-8 text-white" />
             <span className="text-lg font-semibold">CommsAlign</span>
           </div>
-          <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/60">
+          <p className="mt-4 max-w-sm text-sm leading-relaxed text-ondark">
             Communication analytics for managers: find where a team's communication falls short, then write the next message well.
           </p>
         </div>
         <div>
-          <div className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-white/40">Product</div>
-          <ul className="space-y-2.5 text-sm text-white/75">
+          <div className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-brand-gold">Product</div>
+          <ul className="space-y-2.5 text-sm text-ondark">
             <li><Link to="/team-diagnostic" className="hover:text-white">Team Diagnostic</Link></li>
             <li><Link to="/message-coach" className="hover:text-white">Message Coach</Link></li>
           </ul>
         </div>
         <div>
-          <div className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-white/40">Method</div>
-          <ul className="space-y-2.5 text-sm text-white/75">
+          <div className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-brand-gold">Method</div>
+          <ul className="space-y-2.5 text-sm text-ondark">
             <li><Link to="/research" className="hover:text-white">Research and evidence standard</Link></li>
             <li><Link to="/research#sources" className="hover:text-white">Sources</Link></li>
           </ul>
         </div>
       </Container>
       <div className="border-t border-white/10">
-        <Container className="flex flex-wrap justify-between gap-3 py-6 text-xs text-white/40">
+        <Container className="flex flex-wrap justify-between gap-3 py-6 text-xs text-ondark">
           <span>DNSC 6317 Business Analytics Practicum · Gallup case competition</span>
           <span>Demonstration data. Survey results shown are simulated.</span>
         </Container>
@@ -158,8 +158,8 @@ export function PageHero({ eyebrow, title, children, aside }: { eyebrow: string;
       <Container className={cn('relative grid gap-10', aside && 'md:grid-cols-[1.5fr_1fr] md:items-end')}>
         <div>
           <Eyebrow>{eyebrow}</Eyebrow>
-          <h1 className="max-w-4xl text-4xl font-semibold leading-[1.05] tracking-[-0.03em] text-navy md:text-6xl">{title}</h1>
-          {children && <div className="mt-6 max-w-xl text-lg leading-relaxed text-navy/65">{children}</div>}
+          <h1 className="max-w-4xl text-4xl font-semibold leading-[1.05] tracking-[-0.03em] text-fg md:text-6xl">{title}</h1>
+          {children && <div className="mt-6 max-w-xl text-lg leading-relaxed text-ink">{children}</div>}
         </div>
         {aside}
       </Container>

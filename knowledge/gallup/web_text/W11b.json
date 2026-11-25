@@ -1,0 +1,539 @@
+{
+  "title": "Gallup's Q<sup>12</sup> Employee Engagement Survey",
+  "published": "2021-10-26",
+  "blocks": [
+    {
+      "tag": "h3",
+      "text": "State of the Global Workplace: 2026 Report"
+    },
+    {
+      "tag": "p",
+      "text": "See the latest data and insights from our annual study of employees worldwide."
+    },
+    {
+      "tag": "h1",
+      "text": "The Q12®: The World's Leading Employee Engagement Survey"
+    },
+    {
+      "tag": "p",
+      "text": "Gallup's engagement survey helps leaders drive clarity and high performance, even when the workplace evolves. When disruption leads to disengagement, burnout and turnover, the Q12 identifies and reinforces the core conditions that high-performing teams need to thrive."
+    },
+    {
+      "tag": "h2",
+      "text": "The Results of Using the Q12 Engagement Questions to Lead Teams"
+    },
+    {
+      "tag": "p",
+      "text": "Gallup has studied over 3.3 million workers across 100,000+ teams to understand the effects of engagement on essential business metrics."
+    },
+    {
+      "tag": "p",
+      "text": "This research has examined teams in the top quartile of engagement, comparing their results to those in the bottom quartile. Gallup finds that highly engaged teams consistently outperform their peers in key business outcomes."
+    },
+    {
+      "tag": "p",
+      "text": "What highly engaged employees achieve more of:"
+    },
+    {
+      "tag": "p",
+      "text": "10% higher customer loyalty/engagement"
+    },
+    {
+      "tag": "p",
+      "text": "14% higher productivity (production records and evaluations)"
+    },
+    {
+      "tag": "p",
+      "text": "18% higher productivity (sales)"
+    },
+    {
+      "tag": "p",
+      "text": "23% higher profitability"
+    },
+    {
+      "tag": "p",
+      "text": "70% higher wellbeing (net thriving employees)"
+    },
+    {
+      "tag": "p",
+      "text": "22% higher organizational citizenship (participation)"
+    },
+    {
+      "tag": "p",
+      "text": "What highly engaged employees achieve less of:"
+    },
+    {
+      "tag": "p",
+      "text": "78% less absenteeism"
+    },
+    {
+      "tag": "p",
+      "text": "21% less turnover for high-turnover organizations"
+    },
+    {
+      "tag": "p",
+      "text": "51% less turnover for low-turnover organizations"
+    },
+    {
+      "tag": "p",
+      "text": "28% less shrinkage (theft)"
+    },
+    {
+      "tag": "p",
+      "text": "63% fewer safety incidents (accidents)"
+    },
+    {
+      "tag": "p",
+      "text": "32% fewer quality defects"
+    },
+    {
+      "tag": "p",
+      "text": "*The above figures are median percent differences across companies in Gallup's database. High-turnover organizations are those with more than 40% annualized turnover. Low-turnover organizations are those with 40% or lower annualized turnover."
+    },
+    {
+      "tag": "h2",
+      "text": "What Are the Gallup Q12 Questions?"
+    },
+    {
+      "tag": "p",
+      "text": "The Q12 employee engagement survey is highly predictive of team performance and a tool used to guide managers and leaders to more effectively coach their employees."
+    },
+    {
+      "tag": "p",
+      "text": "The survey measures four levels of employee needs, from basic clarity to personal growth. When these needs are met in sequence, they create a workplace where individuals and teams can thrive."
+    },
+    {
+      "tag": "p",
+      "text": "Each level builds on the last, creating a road map for managers to motivate and develop their teams."
+    },
+    {
+      "tag": "li",
+      "text": "This last year, I have had opportunities at work to learn and grow."
+    },
+    {
+      "tag": "li",
+      "text": "In the last six months, someone at work has talked to me about my progress."
+    },
+    {
+      "tag": "li",
+      "text": "I have a best friend at work."
+    },
+    {
+      "tag": "li",
+      "text": "My associates or fellow employees are committed to doing quality work."
+    },
+    {
+      "tag": "li",
+      "text": "The mission or purpose of my company makes me feel my job is important."
+    },
+    {
+      "tag": "li",
+      "text": "At work, my opinions seem to count."
+    },
+    {
+      "tag": "li",
+      "text": "There is someone at work who encourages my development."
+    },
+    {
+      "tag": "li",
+      "text": "My supervisor, or someone at work, seems to care about me as a person."
+    },
+    {
+      "tag": "li",
+      "text": "In the last seven days, I have received recognition or praise for doing good work."
+    },
+    {
+      "tag": "li",
+      "text": "At work, I have the opportunity to do what I do best every day."
+    },
+    {
+      "tag": "li",
+      "text": "I have the materials and equipment I need to do my work right."
+    },
+    {
+      "tag": "li",
+      "text": "I know what is expected of me at work."
+    },
+    {
+      "tag": "li",
+      "text": "How satisfied are you with your company as a place to work?"
+    },
+    {
+      "tag": "h2",
+      "text": "One Survey. Countless Ways to Customize It."
+    },
+    {
+      "tag": "p",
+      "text": "No two organizations face the same pressures, which is why we offer flexible options to tailor your engagement survey to your industry, your people and how your organization operates."
+    },
+    {
+      "tag": "p",
+      "text": "Flexible Questions"
+    },
+    {
+      "tag": "p",
+      "text": "Surveys can be customized and still produce valid, benchmark-aligned engagement measurement, anchored by a core set of high-impact items."
+    },
+    {
+      "tag": "p",
+      "text": "Extensive Item Library"
+    },
+    {
+      "tag": "p",
+      "text": "Choose from 350+ scientifically validated survey items to tailor surveys to your organization's needs, with custom items also available outside of benchmarking."
+    },
+    {
+      "tag": "p",
+      "text": "Client-Specific Language"
+    },
+    {
+      "tag": "p",
+      "text": "Replace generic terms like \"company\" or \"organization\" with your organization's actual name throughout the survey."
+    },
+    {
+      "tag": "p",
+      "text": "Alternative Wording Options"
+    },
+    {
+      "tag": "p",
+      "text": "Adjust employee survey language to match how employees refer to their organization, leaders and coworkers."
+    },
+    {
+      "tag": "p",
+      "text": "Benchmark-Compatible Customization"
+    },
+    {
+      "tag": "p",
+      "text": "Adjust item wording or include legacy client items while maintaining Gallup benchmarking, as long as wording stays comparable."
+    },
+    {
+      "tag": "h2",
+      "text": "Expanding Beyond Engagement"
+    },
+    {
+      "tag": "p",
+      "text": "Engagement is only one part of the employee experience. An employee experience survey can also measure topics like culture, wellbeing and leadership, helping you focus on what matters most to your strategic priorities. More than 350 research-backed questions are available, each benchmarked for use in census and pulse surveys."
+    },
+    {
+      "tag": "li",
+      "text": "Accountability"
+    },
+    {
+      "tag": "li",
+      "text": "Agility"
+    },
+    {
+      "tag": "li",
+      "text": "Burnout"
+    },
+    {
+      "tag": "li",
+      "text": "Business Direction"
+    },
+    {
+      "tag": "li",
+      "text": "Career Advancement"
+    },
+    {
+      "tag": "li",
+      "text": "Change Management"
+    },
+    {
+      "tag": "li",
+      "text": "Coaching"
+    },
+    {
+      "tag": "li",
+      "text": "Collaboration"
+    },
+    {
+      "tag": "li",
+      "text": "Communication"
+    },
+    {
+      "tag": "li",
+      "text": "Company Advocacy"
+    },
+    {
+      "tag": "li",
+      "text": "Creativity"
+    },
+    {
+      "tag": "li",
+      "text": "Culture of Performance"
+    },
+    {
+      "tag": "li",
+      "text": "Customer Centricity"
+    },
+    {
+      "tag": "li",
+      "text": "Customer Service"
+    },
+    {
+      "tag": "li",
+      "text": "Employee Retention"
+    },
+    {
+      "tag": "li",
+      "text": "Empowerment"
+    },
+    {
+      "tag": "li",
+      "text": "ESG"
+    },
+    {
+      "tag": "li",
+      "text": "Exit/Departure"
+    },
+    {
+      "tag": "li",
+      "text": "Expectations, Priorities and Goals"
+    },
+    {
+      "tag": "li",
+      "text": "Healthcare"
+    },
+    {
+      "tag": "li",
+      "text": "Innovation"
+    },
+    {
+      "tag": "li",
+      "text": "Leadership"
+    },
+    {
+      "tag": "li",
+      "text": "Manager/Supervisor Effectiveness"
+    },
+    {
+      "tag": "li",
+      "text": "Mission/Vision/Values"
+    },
+    {
+      "tag": "li",
+      "text": "Nursing"
+    },
+    {
+      "tag": "li",
+      "text": "Onboarding"
+    },
+    {
+      "tag": "li",
+      "text": "Patient Safety"
+    },
+    {
+      "tag": "li",
+      "text": "Pay and Compensation"
+    },
+    {
+      "tag": "li",
+      "text": "Performance Evaluation and Appraisal"
+    },
+    {
+      "tag": "li",
+      "text": "Performance Feedback"
+    },
+    {
+      "tag": "li",
+      "text": "Physician Engagement"
+    },
+    {
+      "tag": "li",
+      "text": "Safety"
+    },
+    {
+      "tag": "li",
+      "text": "Strengths-Based Culture"
+    },
+    {
+      "tag": "li",
+      "text": "Sustainability"
+    },
+    {
+      "tag": "li",
+      "text": "Systems and Procedures"
+    },
+    {
+      "tag": "li",
+      "text": "Teamwork"
+    },
+    {
+      "tag": "li",
+      "text": "Trust"
+    },
+    {
+      "tag": "li",
+      "text": "Wellbeing"
+    },
+    {
+      "tag": "li",
+      "text": "Work/Life Balance"
+    },
+    {
+      "tag": "h2",
+      "text": "Where Your Engagement Data Live"
+    },
+    {
+      "tag": "p",
+      "text": "Gallup Access is employee engagement software that brings your Q12 survey to life. Deploy your survey and watch results populate in real time, benchmarked against Gallup's global database, so you always know where you stand. Managers get direct access to their team's data, along with guided action planning that turns results into practical next steps they can put into practice right away."
+    },
+    {
+      "tag": "p",
+      "text": "Insights in Gallup Access are scientifically validated, so the guidance your managers see is grounded in what predicts performance."
+    },
+    {
+      "tag": "h2",
+      "text": "Reporting You Can Customize and Apply Immediately"
+    },
+    {
+      "tag": "p",
+      "text": "Gallup gives you the power to tailor how you view and analyze your survey data. For instance:"
+    },
+    {
+      "tag": "li",
+      "text": "Compare results to industry, competitor and top-quartile benchmarks."
+    },
+    {
+      "tag": "li",
+      "text": "Segment by role, region, team and more."
+    },
+    {
+      "tag": "li",
+      "text": "Equip managers with the data to guide real-world decisions."
+    },
+    {
+      "tag": "h2",
+      "text": "We Help You Turn Your Data Into Performance"
+    },
+    {
+      "tag": "p",
+      "text": "Gallup helps clients connect engagement to the actions that drive outcomes like productivity and profitability."
+    },
+    {
+      "tag": "p",
+      "text": "We equip you with:"
+    },
+    {
+      "tag": "li",
+      "text": "benchmark data from Gallup's proprietary employee engagement questions, comparing your results to top-performing organizations in your industry"
+    },
+    {
+      "tag": "li",
+      "text": "platform-driven guidance based on your survey results and decades of research on the most successful teams"
+    },
+    {
+      "tag": "li",
+      "text": "expert consultation to design and implement a high-impact engagement strategy"
+    },
+    {
+      "tag": "h2",
+      "text": "Find the Solution That Fits Your Needs"
+    },
+    {
+      "tag": "p",
+      "text": "Not sure which option makes sense for your organization? Start here."
+    },
+    {
+      "tag": "li",
+      "text": "\"I want to learn about Gallup's employee engagement consulting solutions.\" Get More Information"
+    },
+    {
+      "tag": "li",
+      "text": "\"I want to see what's possible on the platform.\""
+    },
+    {
+      "tag": "li",
+      "text": "\"I want to talk through what fits my organization.\" Talk to a Gallup Expert"
+    },
+    {
+      "tag": "h2",
+      "text": "Frequently Asked Questions"
+    },
+    {
+      "tag": "p",
+      "text": "Yes. For starters, you can include the four additional questions that were created as part of the Q12+:"
+    },
+    {
+      "tag": "li",
+      "text": "At work, I am treated with respect."
+    },
+    {
+      "tag": "li",
+      "text": "My organization cares about my overall wellbeing."
+    },
+    {
+      "tag": "li",
+      "text": "I have received meaningful feedback in the last week."
+    },
+    {
+      "tag": "li",
+      "text": "My organization always delivers on the promise we make to customers."
+    },
+    {
+      "tag": "p",
+      "text": "You can also ask additional questions from a bank of more than 150 other tested and validated questions. With a subscription to Gallup Access, you can create custom questions to ask in pulse surveys."
+    },
+    {
+      "tag": "p",
+      "text": "Gallup recommends that organizations invest in employee engagement surveys because they directly link to better business outcomes, including higher productivity, profitability and customer loyalty and lower turnover."
+    },
+    {
+      "tag": "p",
+      "text": "Tools like Gallup's Q12 survey help leaders measure what matters most: clear expectations, recognition, development and purpose. These insights enable targeted action, improve team performance and strengthen workplace culture, even in times of disruption."
+    },
+    {
+      "tag": "p",
+      "text": "Gallup's Q12 survey is the industry standard for measuring employee engagement, backed by decades of research and used by leading organizations worldwide. These employee engagement survey questions are scientifically validated to reveal the core conditions employees need to succeed: clear expectations, the right resources, meaningful recognition, development opportunities and a strong sense of purpose."
+    },
+    {
+      "tag": "p",
+      "text": "The Q12 turns abstract concepts like engagement into measurable data that leaders can act on and has been proven to link directly to performance, retention and profitability."
+    },
+    {
+      "tag": "p",
+      "text": "Administer surveys through Gallup Access, our online workplace platform."
+    },
+    {
+      "tag": "p",
+      "text": "It is best practice to make engagement a core part of a broader employee experience strategy, conducting an initial survey to create your benchmarks and then surveying every six months to ensure you are making progress toward your goals."
+    },
+    {
+      "tag": "p",
+      "text": "Gallup recommends that organizations drive higher participation in an employee feedback survey by fostering trust before the survey, setting clear expectations and showing that feedback leads to action. Leaders should actively endorse the survey process and explain its purpose, emphasizing how results will be used to improve the workplace."
+    },
+    {
+      "tag": "p",
+      "text": "Ensuring anonymity is critical to gathering honest input, and managers must be trained to discuss results with their teams. When employees see that their voices lead to real change, surveys become a trusted part of the organization's culture."
+    },
+    {
+      "tag": "p",
+      "text": "Yes. Gallup's employee engagement survey is available as a one-time option for organizations with fewer than 100 employees. Visit our store to get started."
+    },
+    {
+      "tag": "p",
+      "text": "If you have 100 employees or more, talk to a Gallup consultant to explore your engagement needs."
+    },
+    {
+      "tag": "p",
+      "text": "A traditional employee opinion survey often focuses on how employees feel about their job. Gallup's Q12 employee engagement survey measures something more specific: the workplace conditions — clear expectations, the right resources, recognition, development, purpose — that Gallup's research has shown to predict performance, not just satisfaction. Two things make it unique. First, the Gallup Q12 survey questions are proprietary, so no other provider can offer the exact Q12 items. Second, decades of data across millions of employee responses give Gallup a benchmark comparison built on a scale that other survey tools can't offer."
+    },
+    {
+      "tag": "p",
+      "text": "Still have questions?"
+    },
+    {
+      "tag": "h2",
+      "text": "Talk to an expert about building an engaged, high-performance culture."
+    },
+    {
+      "tag": "p",
+      "text": "Fill out the form with your information to have a Gallup representative contact you via email or phone within 24 hours."
+    }
+  ],
+  "id": "W11b",
+  "url": "https://www.gallup.com/q12-employee-engagement-survey/",
+  "status": 200,
+  "areas": "Q02",
+  "words": 1513
+}

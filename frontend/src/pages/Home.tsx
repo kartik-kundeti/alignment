@@ -25,11 +25,11 @@ export default function Home() {
             <h1 className="text-5xl font-semibold leading-[1.02] tracking-[-0.035em] md:text-7xl">
               From survey scores to <span className="text-brand-gold">better conversations.</span>
             </h1>
-            <p className="mt-8 max-w-xl text-lg leading-relaxed text-white/70">
+            <p className="mt-8 max-w-xl text-lg leading-relaxed text-ondark">
               CommsAlign reads a team's engagement results, shows which communication habits need attention, and helps managers write the next message well. Every recommendation traces to published workplace research.
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
-              <Link to="/team-diagnostic" className="inline-flex items-center gap-2 rounded-full bg-brand-gold px-7 py-3.5 font-medium text-navy transition-colors hover:bg-white">
+              <Link to="/team-diagnostic" className="inline-flex items-center gap-2 rounded-full bg-brand-gold px-7 py-3.5 font-medium text-fg transition-colors hover:bg-white">
                 Explore a team <ArrowRight className="size-4" />
               </Link>
               <Link to="/message-coach" className="inline-flex items-center gap-2 rounded-full px-7 py-3.5 font-medium text-white ring-1 ring-white/30 transition-colors hover:bg-white/10">
@@ -42,9 +42,9 @@ export default function Home() {
           <div className="relative">
             <div className="absolute -inset-6 rounded-[2rem] bg-gradient-to-br from-brand-gold/20 to-transparent blur-2xl" />
             <div className="relative rounded-3xl bg-white/[0.06] p-8 ring-1 ring-white/15 backdrop-blur">
-              <div className="text-xs uppercase tracking-[0.18em] text-white/50">Live example</div>
+              <div className="text-xs font-semibold uppercase tracking-[0.18em] text-white">Live example</div>
               <div className="mt-2 text-2xl font-semibold">{team.data?.name ?? 'Engineering Platform'}</div>
-              <div className="text-sm text-white/55">should focus on</div>
+              <div className="text-sm text-ondark">should focus on</div>
               <ol className="mt-6 space-y-5">
                 {(team.data?.themes ?? []).map((t) => (
                   <li key={t.item_id} className="flex items-center gap-5">
@@ -55,7 +55,7 @@ export default function Home() {
                         <div className="h-full rounded-full bg-gradient-to-r from-brand-red to-brand-gold" style={{ width: `${(t.mean / 5) * 100}%` }} />
                       </div>
                     </div>
-                    <span className="w-12 text-right tabular-nums text-white/80">{t.mean.toFixed(2)}</span>
+                    <span className="w-12 text-right tabular-nums text-ondark">{t.mean.toFixed(2)}</span>
                   </li>
                 ))}
               </ol>
@@ -77,8 +77,8 @@ export default function Home() {
             [respondents ? String(respondents) : '614', 'simulated survey respondents'],
           ].map(([n, l]) => (
             <div key={l} className="px-2 py-10 md:px-8">
-              <div className="text-4xl font-semibold tracking-tight text-navy md:text-5xl">{n}</div>
-              <div className="mt-2 text-sm text-navy/55">{l}</div>
+              <div className="text-4xl font-semibold tracking-tight text-fg md:text-5xl">{n}</div>
+              <div className="mt-2 text-sm text-ink">{l}</div>
             </div>
           ))}
         </Container>
@@ -88,7 +88,7 @@ export default function Home() {
       <section className="py-28">
         <Container>
           <Eyebrow>The product</Eyebrow>
-          <h2 className="max-w-3xl text-4xl font-semibold leading-tight tracking-[-0.03em] text-navy md:text-5xl">Two tools. One body of research.</h2>
+          <h2 className="max-w-3xl text-4xl font-semibold leading-tight tracking-[-0.03em] text-fg md:text-5xl">Two tools. One body of research.</h2>
 
           <div className="mt-20 space-y-28">
             <Feature
@@ -121,9 +121,9 @@ export default function Home() {
               ['Act', 'Managers get habits to practice and a question for the team, then use the Message Coach on the messages they send.'],
             ].map(([t, d], i) => (
               <div key={t} className="relative">
-                <div className="flex size-12 items-center justify-center rounded-full bg-brand-gold text-sm font-semibold text-navy ring-8 ring-navy">{i + 1}</div>
+                <div className="flex size-12 items-center justify-center rounded-full bg-brand-gold text-sm font-semibold text-fg ring-8 ring-navy">{i + 1}</div>
                 <h3 className="mt-6 text-xl font-semibold text-white">{t}</h3>
-                <p className="mt-3 leading-relaxed text-white/65">{d}</p>
+                <p className="mt-3 leading-relaxed text-ondark">{d}</p>
               </div>
             ))}
           </div>
@@ -135,10 +135,10 @@ export default function Home() {
         <Container className="grid gap-10 md:grid-cols-[1fr_2fr]">
           <div>
             <Eyebrow>Built on research</Eyebrow>
-            <p className="text-2xl font-semibold leading-snug tracking-tight text-navy">Every recommendation cites the study behind it.</p>
-            <Link to="/research" className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-navy hover:text-brand-accent">Our evidence standard <ArrowRight className="size-4" /></Link>
+            <p className="text-2xl font-semibold leading-snug tracking-tight text-fg">Every recommendation cites the study behind it.</p>
+            <Link to="/research" className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-fg hover:text-brand-accent">Our evidence standard <ArrowRight className="size-4" /></Link>
           </div>
-          <div className="flex flex-wrap gap-x-8 gap-y-4 self-center text-lg text-navy/40">
+          <div className="flex flex-wrap gap-x-8 gap-y-4 self-center text-lg text-ink">
             {(research.data?.sources ?? []).map((s) => <span key={s.citation} className="whitespace-nowrap">{s.citation}</span>)}
           </div>
         </Container>
@@ -151,7 +151,7 @@ export default function Home() {
             <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_80%_at_100%_0%,rgba(233,180,76,0.25),transparent_60%)]" />
             <div className="relative flex flex-wrap items-end justify-between gap-8">
               <h2 className="max-w-xl text-3xl font-semibold leading-tight tracking-tight md:text-4xl">See where your teams' communication stands.</h2>
-              <Link to="/team-diagnostic?view=company" className="inline-flex items-center gap-2 rounded-full bg-brand-gold px-7 py-3.5 font-medium text-navy hover:bg-white">View the company <ArrowRight className="size-4" /></Link>
+              <Link to="/team-diagnostic?view=company" className="inline-flex items-center gap-2 rounded-full bg-brand-gold px-7 py-3.5 font-medium text-fg hover:bg-white">View the company <ArrowRight className="size-4" /></Link>
             </div>
           </div>
         </Container>
@@ -165,12 +165,12 @@ function Feature({ n, title, text, points, to, cta, visual, flip }: { n: string;
     <div className="grid items-center gap-14 lg:grid-cols-2">
       <div className={flip ? 'lg:order-2' : ''}>
         <div className="text-sm font-semibold tabular-nums text-brand-accent">{n}</div>
-        <h3 className="mt-3 text-3xl font-semibold tracking-tight text-navy">{title}</h3>
-        <p className="mt-5 text-lg leading-relaxed text-navy/65">{text}</p>
+        <h3 className="mt-3 text-3xl font-semibold tracking-tight text-fg">{title}</h3>
+        <p className="mt-5 text-lg leading-relaxed text-ink">{text}</p>
         <ul className="mt-8 space-y-3">
-          {points.map((p) => <li key={p} className="flex gap-4 text-navy/80"><span className="mt-3 h-px w-5 shrink-0 bg-brand-accent" />{p}</li>)}
+          {points.map((p) => <li key={p} className="flex gap-4 text-ink"><span className="mt-3 h-px w-5 shrink-0 bg-brand-accent" />{p}</li>)}
         </ul>
-        <Link to={to} className="mt-10 inline-flex items-center gap-2 font-medium text-navy hover:text-brand-accent">{cta} <ArrowRight className="size-4" /></Link>
+        <Link to={to} className="mt-10 inline-flex items-center gap-2 font-medium text-fg hover:text-brand-accent">{cta} <ArrowRight className="size-4" /></Link>
       </div>
       <div className={flip ? 'lg:order-1' : ''}>{visual}</div>
     </div>
@@ -181,14 +181,14 @@ function DiagnosticVisual({ areas, name }: { areas: AreaResult[]; name?: string 
   const rows = [...areas].sort((a, b) => b.gap - a.gap)
   return (
     <div className="rounded-[2rem] bg-[#FBF5E6] p-10 ring-1 ring-brand-gold/20">
-      <div className="text-sm text-navy/50">{name ?? 'Team'} · difference from company average</div>
+      <div className="text-sm text-ink">{name ?? 'Team'} · difference from company average</div>
       <div className="mt-6 space-y-4">
         {rows.map((a) => {
           const v = -a.gap
           const tone = a.rank ? (a.status === 'Clear gap' ? 'bg-brand-red' : 'bg-brand-gold') : v < 0 ? 'bg-navy/25' : 'bg-brand-green'
           return (
             <div key={a.item_id} className="grid grid-cols-[13rem_1fr] items-center gap-4 text-sm">
-              <span className="truncate text-navy/70">{a.label}</span>
+              <span className="truncate text-ink">{a.label}</span>
               <div className="relative h-3">
                 <div className="absolute top-0 left-1/2 h-full w-px bg-navy/25" />
                 <div className={`absolute top-0 h-full rounded-full ${tone}`}
@@ -206,16 +206,16 @@ function CoachVisual() {
   const dims = [['Outcome specificity', 2, 5], ['Time frame', 1, 5], ['Rationale', 1, 4], ['Progress check', 1, 4]] as const
   return (
     <div className="rounded-[2rem] bg-navy p-10 text-white">
-      <div className="mb-6 text-xs uppercase tracking-[0.18em] text-white/40">Illustration</div>
+      <div className="mb-6 text-xs font-semibold uppercase tracking-[0.18em] text-white">Illustration</div>
       <div className="flex items-center gap-3 text-sm">
         <span className="rounded-full bg-brand-red/20 px-3 py-1 text-[var(--on-dark-red)]">Needs work</span>
-        <ArrowRight className="size-4 text-white/40" />
+        <ArrowRight className="size-4 text-ondark" />
         <span className="rounded-full bg-brand-green/25 px-3 py-1 text-[var(--on-dark-green)]">Good</span>
       </div>
       <div className="mt-8 space-y-5">
         {dims.map(([l, a, b]) => (
           <div key={l}>
-            <div className="flex justify-between text-sm"><span className="text-white/75">{l}</span><span className="tabular-nums text-white/50">{a} → {b}</span></div>
+            <div className="flex justify-between text-sm"><span className="text-ondark">{l}</span><span className="tabular-nums text-ondark">{a} → {b}</span></div>
             <div className="mt-2 flex gap-1.5">
               {[1, 2, 3, 4, 5].map((i) => <span key={i} className={`h-1.5 flex-1 rounded-full ${i <= b ? (i <= a ? 'bg-white/70' : 'bg-brand-gold') : 'bg-white/10'}`} />)}
             </div>

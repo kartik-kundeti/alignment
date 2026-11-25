@@ -1,0 +1,52 @@
+[
+  {
+    "id": "CMP-TI-01",
+    "left": "plain_ai",
+    "right": "commsalign"
+  },
+  {
+    "id": "CMP-TI-02",
+    "left": "plain_ai",
+    "right": "commsalign"
+  },
+  {
+    "id": "CMP-TI-03",
+    "left": "plain_ai",
+    "right": "commsalign"
+  },
+  {
+    "id": "CMP-TI-04",
+    "left": "commsalign",
+    "right": "plain_ai"
+  },
+  {
+    "id": "CMP-TI-05",
+    "left": "commsalign",
+    "right": "plain_ai"
+  },
+  {
+    "id": "CMP-PF-01",
+    "left": "plain_ai",
+    "right": "commsalign"
+  },
+  {
+    "id": "CMP-PF-02",
+    "left": "commsalign",
+    "right": "plain_ai"
+  },
+  {
+    "id": "CMP-PF-03",
+    "left": "commsalign",
+    "right": "plain_ai"
+  },
+  {
+    "id": "CMP-PF-04",
+    "left": "commsalign",
+    "right": "plain_ai"
+  },
+  {
+    "id": "CMP-PF-05",
+    "left": "commsalign",
+    "right": "plain_ai"
+  }
+]

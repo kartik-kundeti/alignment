@@ -1,279 +1,364 @@
-import { ArrowRight, Check, Copy, Loader2 } from 'lucide-react'
-import { useState } from 'react'
+import { ArrowRight, Check, ChevronDown, Copy, Loader2, MessageSquare, RotateCcw, Send, SlidersHorizontal, Sparkles } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { useLocation } from 'react-router-dom'
 
-import { Container, Eyebrow, PageHero } from '@/components/Layout'
+import { Container, PageHero } from '@/components/Layout'
+import { TeamFocusPicker } from '@/components/TeamFocusPicker'
 import { Textarea } from '@/components/ui/textarea'
-import { api, type Dimension, type Judge, type Review } from '@/lib/api'
+import { api, type Dimension, type Judge, type StartResult, type Version } from '@/lib/api'
+import type { TeamFocus } from '@/lib/teamFocus'
 import { cn } from '@/lib/utils'
 
-const TYPES = [
-  { value: 'task_instruction', label: 'Task instruction' },
-  { value: 'performance_feedback', label: 'Performance feedback' },
-]
+/** Message Coach, one smart screen (DECISIONS.md H1 row 17). The manager pastes a message and gets a finished, scored
+ *  version first. Everything else (the other version, quick edits, the chat, the scores, what to improve) is one tap
+ *  away and works on the same session, which is kept in this browser tab so a refresh does not lose it. */
 
 const LABELS: Record<string, { text: string; tone: string }> = {
   good: { text: 'Good', tone: 'text-brand-green' },
   borderline: { text: 'Borderline', tone: 'text-[#9a6c0e]' },
   needs_work: { text: 'Needs work', tone: 'text-brand-red' },
-  pending: { text: 'Pending your details', tone: 'text-navy/50' },
+  pending: { text: 'Pending', tone: 'text-ink' },
 }
+const lb = (l: string | null | undefined) => (l && LABELS[l]) || { text: 'Not scored', tone: 'text-ink' }
+const dimName = (key: string) => { const w = key.split('_').slice(1).join(' '); return w.charAt(0).toUpperCase() + w.slice(1) }
 
-const dimName = (key: string) => {
-  const [code, ...rest] = key.split('_')
-  const words = rest.join(' ')
-  return { code, name: words.charAt(0).toUpperCase() + words.slice(1) }
+const MARK = /(\[\[[^[\]|]+\|[^[\]]+\]\])/g
+const parseMark = (m: string) => { const [v, l] = m.slice(2, -2).split('|'); return { value: v, label: l } }
+const fill = (t: string) => t.replace(/\[\[([^[\]|]+)\|[^[\]]+\]\]/g, '$1')
+const marks = (t: string) => (t.match(MARK) ?? []).map(parseMark)
+
+type Turn = { role: 'user' | 'assistant'; content: string }
+type Session = StartResult & { current: number; history: Turn[]; askNew: boolean; team_focus?: TeamFocus | null }
+const KEY = 'commsalign-coach-session'
+
+function loadSession(): Session | null {
+  try { const raw = sessionStorage.getItem(KEY); return raw ? (JSON.parse(raw) as Session) : null } catch { return null }
 }
 
 export default function MessageCoach() {
-  const [draft, setDraft] = useState('')
-  const [type, setType] = useState('task_instruction')
-  const [result, setResult] = useState<Review | null>(null)
+  // A draft or a team focus area can arrive from another page (the action plan's links, H1 row 18).
+  const incoming = (useLocation().state ?? {}) as { draft?: string; teamFocus?: TeamFocus; type?: 'task_instruction' | 'performance_feedback' }
+  const fresh = !!(incoming.draft || incoming.teamFocus)
+  const [draft, setDraft] = useState(incoming.draft ?? (fresh ? '' : loadSession()?.draft ?? ''))
+  const [session, setSession] = useState<Session | null>(() => (fresh ? null : loadSession()))
+  const [teamFocus, setTeamFocus] = useState<TeamFocus | null>(incoming.teamFocus ?? (fresh ? null : loadSession()?.team_focus ?? null))
+  const [working, setWorking] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
-  const [busy, setBusy] = useState(false)
+  const [kind, setKind] = useState<'auto' | 'task_instruction' | 'performance_feedback'>(incoming.type ?? 'auto')
 
-  async function submit() {
-    setBusy(true); setError(null); setResult(null)
-    try { setResult(await api.review(draft, type)) } catch (e) { setError((e as Error).message) } finally { setBusy(false) }
+  useEffect(() => { try { if (session) sessionStorage.setItem(KEY, JSON.stringify(session)); else sessionStorage.removeItem(KEY) } catch { /* storage blocked */ } }, [session])
+
+  async function improve(opts: { type?: string; newTask?: boolean } = {}) {
+    setError(null); setWorking('Starting…')
+    try {
+      const type = opts.type ?? (kind === 'auto' ? undefined : kind)
+      const r = await api.start({ draft, message_type: type, new_task: opts.newTask, team_focus: teamFocus }, setWorking)
+      setSession({ ...r, current: 0, history: [], askNew: !!r.ask_new_task, team_focus: teamFocus })
+    } catch (e) { setError((e as Error).message) } finally { setWorking(null) }
   }
 
   return (
     <>
       <PageHero eyebrow="Message Coach" title="Write the message once. Write it well.">
-        Paste a task instruction or a piece of feedback before you send it. It is scored on research-based dimensions, revised, and scored again.
+        Paste a task instruction or a piece of feedback before you send it. You get a clearer version, scored against workplace research, ready to copy.
       </PageHero>
 
-      <Container className="py-16">
-        <div className="grid gap-14 lg:grid-cols-[1.6fr_1fr]">
-          <div>
-            <div className="flex gap-7 border-b border-navy/10">
-              {TYPES.map((t) => (
-                <button key={t.value} onClick={() => setType(t.value)}
-                  className={cn('relative pb-3 text-sm font-medium', type === t.value ? 'text-navy' : 'text-navy/45 hover:text-navy')}>
-                  {t.label}
-                  {type === t.value && <span className="absolute -bottom-px left-0 h-0.5 w-full bg-brand-accent" />}
+      <Container className="py-14">
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_20rem]">
+        <div>
+          <div className="mb-4 flex flex-wrap items-center gap-3">
+            <span className="text-[15px] font-medium text-fg">This message is</span>
+            <div className="inline-flex rounded-full p-1 ring-1 ring-navy/25" role="radiogroup" aria-label="Message type">
+              {([['auto', 'Let the coach decide'], ['task_instruction', 'A task instruction'], ['performance_feedback', 'Performance feedback']] as const).map(([k, label]) => (
+                <button key={k} role="radio" aria-checked={kind === k} onClick={() => setKind(k)}
+                  className={cn('rounded-full px-4 py-1.5 text-sm font-medium transition-colors', kind === k ? 'bg-navy text-white' : 'text-fg hover:text-brand-accent')}>
+                  {label}
                 </button>
               ))}
             </div>
-            <Textarea
-              value={draft}
-              onChange={(e) => setDraft(e.target.value)}
-              placeholder={type === 'task_instruction' ? 'Paste the instruction you are about to send…' : 'Paste the feedback you are about to give…'}
-              className="mt-6 min-h-56 resize-y rounded-2xl border-navy/15 bg-[#FAFBFC] p-6 text-[17px] leading-relaxed shadow-none focus-visible:ring-brand-accent/30"
-            />
-            <div className="mt-6 flex flex-wrap items-center gap-5">
-              <button onClick={submit} disabled={busy || draft.trim().length < 10}
-                className="inline-flex items-center gap-2 rounded-full bg-navy px-7 py-3.5 font-medium text-white transition-colors hover:bg-navy/90 disabled:opacity-40">
-                {busy && <Loader2 className="size-4 animate-spin" />}{busy ? 'Reviewing…' : 'Review message'}{!busy && <ArrowRight className="size-4" />}
-              </button>
-              <span className="text-sm text-navy/45">Sent to the GW-provided model. Do not paste regulated or restricted data.</span>
-            </div>
           </div>
-
-          <aside className="space-y-8 lg:pt-14">
-            {[
-              ['Scored', 'Each dimension is rated from 1 to 5 with a quote from your draft as evidence.'],
-              ['Revised', 'A new version addresses the low scores and leaves placeholders for details only you know.'],
-              ['Explained', 'Every change states why, with the study behind it.'],
-            ].map(([t, d], i) => (
-              <div key={t} className="flex gap-5">
-                <span className="text-2xl font-light tabular-nums text-brand-accent">{String(i + 1).padStart(2, '0')}</span>
-                <div><div className="font-semibold text-navy">{t}</div><p className="mt-1 text-[15px] leading-relaxed text-navy/60">{d}</p></div>
-              </div>
-            ))}
-          </aside>
+          <Textarea value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Paste the message you are about to send…"
+            className="min-h-40 resize-y rounded-2xl border-navy/15 bg-white p-6 text-[17px] leading-relaxed shadow-none focus-visible:ring-brand-accent/30" />
+          <div className="mt-5 flex flex-wrap items-center gap-5">
+            <button onClick={() => improve()} disabled={!!working || draft.trim().length < 10}
+              className="inline-flex items-center gap-2 rounded-full bg-navy px-7 py-3.5 font-medium text-white transition-colors hover:bg-navy/90 disabled:cursor-not-allowed disabled:bg-transparent disabled:text-fg disabled:ring-1 disabled:ring-navy/40">
+              {working ? <Loader2 className="size-4 animate-spin" /> : <Sparkles className="size-4" />}{working ?? 'Improve my message'}
+            </button>
+            <span className="text-sm text-note">Sent to the GW-provided model. Do not paste regulated or restricted data.</span>
+          </div>
+          <TeamFocusPicker value={teamFocus} onChange={(f, t) => { setTeamFocus(f); if (f && t) setKind(t) }} />
+          {error && <p className="mt-5 text-brand-red">{error}</p>}
         </div>
-
-        {error && <p className="mt-10 text-brand-red">{error}</p>}
+        <WhatGetsChecked />
+        </div>
       </Container>
-      {result && (
-        <section className="border-t border-navy/10 bg-white py-20">
-          <Container><Results key={result.rewrite?.rewrite ?? ""} r={result} type={type} /></Container>
+
+      {session && !working && (
+        <section className="border-t border-navy/10 bg-white py-14">
+          <Container>
+            <Result s={session} set={setSession} restart={improve} reset={() => { setSession(null); setDraft(''); setTeamFocus(null) }} />
+          </Container>
         </section>
       )}
     </>
   )
 }
 
-const lb = (l: string | null) => (l && LABELS[l]) || { text: l ?? 'Not scored', tone: 'text-navy/50' }
-const PH = /(\[[^\[\]]*\?\])/
-const question = (p: string) => { const q = p.slice(1, -2).trim(); return q.charAt(0).toUpperCase() + q.slice(1) + '?' }
-
-/** Shows the revised message with the writer's answers in place of the placeholders, then scores the finished version. */
-function FillIn({ rewrite, type, base }: { rewrite: string; type: string; base: Judge }) {
-  const slots = [...new Set(rewrite.split(PH).filter((p) => PH.test(p)))]
-  const [values, setValues] = useState<Record<string, string>>({})
-  const [final, setFinal] = useState<Judge | null>(null)
-  const [busy, setBusy] = useState(false)
+function Result({ s, set, restart, reset }: { s: Session; set: (s: Session) => void; restart: (o?: { type?: string; newTask?: boolean }) => void; reset: () => void }) {
+  const [busy, setBusy] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
-  const [copied, setCopied] = useState(false)
-  const text = rewrite.split(PH).map((p) => (PH.test(p) && values[p]?.trim() ? values[p].trim() : p)).join('')
-  const filled = slots.filter((s) => values[s]?.trim()).length
+  const [editing, setEditing] = useState<{ mark: string; value: string } | null>(null)
+  const [copied, setCopied] = useState<'ok' | 'warn' | null>(null)
+  const [focus, setFocus] = useState<string[]>(s.focus ?? [])
 
-  async function score() {
-    setBusy(true); setError(null); setFinal(null)
-    try { setFinal(await api.rescore(text, type)) } catch (e) { setError((e as Error).message) } finally { setBusy(false) }
+  if (s.type === 'other' || !s.versions || !s.judge) return <p className="max-w-3xl text-lg text-fg">{s.note ?? 'This message could not be scored.'}</p>
+  const v = s.versions[s.current]
+  const left = marks(v.text)
+  const otherType = s.type === 'task_instruction' ? 'performance_feedback' : 'task_instruction'
+
+  const updateVersion = (patch: Partial<Version>) => set({ ...s, versions: s.versions!.map((x, i) => (i === s.current ? { ...x, ...patch } : x)) })
+
+  async function ask(message: string) {
+    if (busy) return
+    setBusy('Working on it…'); setError(null); setCopied(null)
+    try {
+      const r = await api.refine({ message_type: s.type, text: v.text, judge: v.judge, history: s.history }, message, setBusy)
+      set({ ...s, history: r.history as Turn[], versions: s.versions!.map((x, i) => (i === s.current ? { ...x, text: r.text, judge: r.judge } : x)) })
+    } catch (e) { setError((e as Error).message) } finally { setBusy(null) }
   }
 
+  async function rewrite() {
+    setBusy('Writing two new versions…'); setError(null)
+    try {
+      const vs = await api.versions({ draft: s.draft, message_type: s.type, judge: s.judge!, focus, new_task: !!s.new_task, team_focus: s.team_focus ?? null }, setBusy)
+      set({ ...s, versions: vs, current: 0, focus })
+    } catch (e) { setError((e as Error).message) } finally { setBusy(null) }
+  }
+
+  async function rescore(text: string) {
+    setBusy('Rescoring…')
+    try { updateVersion({ text, judge: await api.rescore(fill(text), s.type) }) } catch (e) { setError((e as Error).message) } finally { setBusy(null) }
+  }
+
+  function saveEdit(keep: boolean) {
+    if (!editing) return
+    const value = keep ? parseMark(editing.mark).value : editing.value.trim()
+    if (!value) return
+    const text = v.text.replace(editing.mark, value)
+    setEditing(null); setCopied(null)
+    if (keep) updateVersion({ text }); else rescore(text)
+  }
+
+  function copy(force = false) {
+    if (left.length && !force) { setCopied('warn'); return }
+    navigator.clipboard.writeText(fill(v.text)); setCopied('ok')
+  }
+
+  const changed = focus.length > 0 && (focus.length !== (s.focus ?? []).length || focus.some((f) => !(s.focus ?? []).includes(f)))
+
   return (
-    <section className="mt-14">
-      <div className="flex items-end justify-between gap-4">
-        <div>
-          <h3 className="text-2xl font-semibold tracking-tight text-navy">Revised message</h3>
-          <p className="mt-1 text-navy/55">{slots.length ? 'Only you know the highlighted details. Fill them in below and the message updates as you type.' : 'Ready to send.'}</p>
+    <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_25rem] lg:gap-20">
+      {/* Left: the message and everything that changes it */}
+      <div className="min-w-0">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-lg">
+          <span className="text-fg">Your draft</span>
+          <b className={lb(s.judge.label).tone}>{lb(s.judge.label).text}</b>
+          <ArrowRight className="size-5 text-fg" />
+          <span className="text-fg">This version</span>
+          <b className={lb(v.judge.label).tone}>{lb(v.judge.label).text}</b>
         </div>
-        <button onClick={() => { navigator.clipboard.writeText(text); setCopied(true) }}
-          className="inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-sm font-medium text-navy ring-1 ring-navy/15 hover:bg-navy/5">
-          {copied ? <Check className="size-4" /> : <Copy className="size-4" />}{copied ? 'Copied' : 'Copy'}
-        </button>
-      </div>
-      <blockquote className="mt-6 border-l-2 border-brand-accent pl-6 text-xl leading-relaxed whitespace-pre-wrap text-navy">
-        {rewrite.split(PH).map((part, i) => {
-          if (!PH.test(part)) return <span key={i}>{part}</span>
-          const v = values[part]?.trim()
-          return v ? <mark key={i} className="rounded bg-brand-green/12 px-1 text-navy underline decoration-brand-green/50 underline-offset-4">{v}</mark>
-            : <mark key={i} className="rounded bg-brand-gold/25 px-1 text-navy">{part}</mark>
-        })}
-      </blockquote>
+        <div className="mt-3 flex flex-wrap items-center gap-3 text-sm">
+          <span className="rounded-full bg-navy px-3 py-1 font-semibold text-white">{s.type === 'task_instruction' ? 'Task instruction' : 'Performance feedback'}</span>
+          {s.team_focus && <span className="rounded-full px-3 py-1 font-medium text-fg ring-1 ring-navy/20">Team focus: {s.team_focus.area}</span>}
+          <button onClick={() => restart({ type: otherType })} className="text-ink underline underline-offset-4 hover:text-brand-accent">
+            Not right? Treat it as {otherType === 'task_instruction' ? 'a task instruction' : 'performance feedback'}
+          </button>
+        </div>
 
-      {slots.length > 0 && (
-        <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_1.6fr]">
-          <div>
-            <h4 className="text-lg font-semibold text-navy">Fill in the details</h4>
-            <p className="mt-2 text-[15px] leading-relaxed text-navy/55">
-              The coach never guesses facts, so the revision is marked Pending your details until these are filled in. Then score the finished message with the same scorer.
-            </p>
-            <p className="mt-6 text-sm font-medium tabular-nums text-navy/45">{filled} of {slots.length} filled</p>
+        <div className="mt-6 inline-flex rounded-full p-1 ring-1 ring-navy/20">
+          {s.versions.map((x, i) => (
+            <button key={i} onClick={() => { set({ ...s, current: i }); setEditing(null); setCopied(null) }}
+              className={cn('rounded-full px-4 py-1.5 text-sm font-medium transition-colors', i === s.current ? 'bg-navy text-white' : 'text-fg hover:text-brand-accent')}>
+              Version {String.fromCharCode(65 + i)} · {x.title.split(',')[0]}
+            </button>
+          ))}
+        </div>
+
+        <blockquote className="mt-6 border-l-2 border-brand-accent pl-6 text-xl leading-relaxed whitespace-pre-wrap text-fg">
+          {v.text.split(MARK).map((p, i) => {
+            if (!p.startsWith('[[')) return <span key={i}>{p}</span>
+            const m = parseMark(p)
+            return <button key={i} onClick={() => setEditing({ mark: p, value: m.value })} title={`Suggested ${m.label}. Tap to confirm or change.`}
+              className="cursor-pointer rounded bg-brand-gold/25 px-1 text-fg underline decoration-brand-gold decoration-2 underline-offset-4 hover:bg-brand-gold/40">{m.value}</button>
+          })}
+        </blockquote>
+        {left.length > 0 && !editing && <p className="mt-3 pl-6 text-sm text-note">Highlighted details are suggestions. Tap one to confirm or change it.</p>}
+        {editing && (
+          <div className="mt-4 flex flex-wrap items-end gap-3 border-l-2 border-brand-gold pl-6">
+            <label className="flex-1">
+              <span className="text-xs font-semibold tracking-[0.16em] text-fg uppercase">{parseMark(editing.mark).label}</span>
+              <input autoFocus value={editing.value} onChange={(e) => setEditing({ ...editing, value: e.target.value })} onKeyDown={(e) => { if (e.key === 'Enter') saveEdit(false) }}
+                className="mt-1 w-full border-0 border-b border-navy/30 bg-transparent py-1.5 text-[15px] text-fg outline-none focus:border-brand-accent" />
+            </label>
+            <button onClick={() => saveEdit(false)} className="rounded-full bg-navy px-4 py-2 text-sm font-medium text-white">Use this</button>
+            <button onClick={() => saveEdit(true)} className="rounded-full px-4 py-2 text-sm font-medium text-fg ring-1 ring-navy/25">Keep suggestion</button>
           </div>
-          <div>
-            <div className="divide-y divide-navy/10 border-y border-navy/10">
-              {slots.map((s) => (
-                <label key={s} className="grid gap-2 py-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] sm:items-center sm:gap-6">
-                  <span className="text-[15px] font-medium text-navy">{question(s)}</span>
-                  <input value={values[s] ?? ''} onChange={(e) => { setValues({ ...values, [s]: e.target.value }); setFinal(null) }}
-                    placeholder="Type the detail"
-                    className="w-full border-b border-navy/20 bg-transparent py-1.5 text-[15px] text-navy outline-none placeholder:text-navy/30 focus:border-brand-accent" />
-                </label>
-              ))}
-            </div>
-            <div className="mt-6 flex flex-wrap items-center gap-5">
-              <button onClick={score} disabled={busy || filled === 0}
-                className="inline-flex items-center gap-2 rounded-full bg-navy px-7 py-3.5 font-medium text-white transition-colors hover:bg-navy/90 disabled:opacity-40">
-                {busy && <Loader2 className="size-4 animate-spin" />}{busy ? 'Scoring…' : 'Score the finished message'}{!busy && <ArrowRight className="size-4" />}
-              </button>
-              {filled > 0 && filled < slots.length && <span className="text-sm text-navy/45">Details left empty stay as placeholders.</span>}
-            </div>
-            {error && <p className="mt-4 text-brand-red">{error}</p>}
+        )}
+
+        {s.askNew && (
+          <div className="mt-6 flex flex-wrap items-center gap-3 text-[15px] text-fg">
+            <span>Is this task new to {s.reader ?? 'them'}?</span>
+            <button onClick={() => restart({ type: s.type, newTask: true })} className="rounded-full bg-navy px-4 py-1.5 text-sm font-medium text-white">Yes, add how-to help</button>
+            <button onClick={() => set({ ...s, askNew: false })} className="rounded-full px-4 py-1.5 text-sm font-medium text-fg ring-1 ring-navy/25">No</button>
           </div>
-        </div>
-      )}
+        )}
 
-      {final && (
-        <div className="mt-14 border-t border-navy/10 pt-10">
-          <div className="text-xs font-semibold uppercase tracking-[0.16em] text-navy/45">Finished message</div>
-          {final.label === 'good' && !final.abstain ? (
-            <div className="mt-4 flex flex-wrap items-center gap-5 rounded-2xl bg-brand-green px-7 py-6 text-white">
-              <span className="flex size-12 items-center justify-center rounded-full bg-white/15"><Check className="size-6" /></span>
-              <div>
-                <div className="text-3xl font-semibold tracking-tight">Good. Ready to send.</div>
-                <div className="mt-1 text-white/80">Every scored dimension meets the rubric's bar for a good message.</div>
-              </div>
-              <button onClick={() => { navigator.clipboard.writeText(text); setCopied(true) }}
-                className="ml-auto inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-medium text-brand-green hover:bg-white/90">
-                {copied ? <Check className="size-4" /> : <Copy className="size-4" />}{copied ? 'Copied' : 'Copy message'}
-              </button>
-            </div>
-          ) : (
-            <div className={cn('mt-2 text-4xl font-semibold tracking-tight', final.abstain ? 'text-navy/50' : lb(final.label).tone)}>
-              {final.abstain ? 'Not scored' : lb(final.label).text}
-            </div>
-          )}
-          {final.abstain ? <p className="mt-3 text-navy/60">{final.abstain_reason}</p>
-            : <Dimensions before={base} after={final} legend="Faded bar: the revision before your details. Solid bar: the finished message." quoteAfter />}
+        <div className="mt-8 flex flex-wrap items-center gap-3">
+          <button onClick={() => copy()} className="inline-flex items-center gap-2 rounded-full bg-brand-accent px-6 py-3 font-medium text-white hover:bg-brand-accent/90">
+            {copied === 'ok' ? <Check className="size-4" /> : <Copy className="size-4" />}{copied === 'ok' ? 'Copied' : 'Copy message'}
+          </button>
+          {['Shorter', 'Friendlier', 'More formal'].map((q) => (
+            <button key={q} onClick={() => ask(`Make it ${q.toLowerCase()}.`)} disabled={!!busy}
+              className="rounded-full px-5 py-3 text-sm font-medium text-fg ring-1 ring-navy/25 hover:ring-navy/50 disabled:opacity-50">{q}</button>
+          ))}
+          <button onClick={reset} className="ml-auto inline-flex items-center gap-1.5 text-[15px] font-medium text-fg underline-offset-4 hover:underline"><RotateCcw className="size-4" /> Start over</button>
         </div>
-      )}
-    </section>
-  )
-}
+        {busy && <p className="mt-3 flex items-center gap-2 text-sm text-fg"><Loader2 className="size-4 animate-spin text-brand-accent" />{busy}</p>}
+        {copied === 'warn' && (
+          <p className="mt-3 text-sm text-note">
+            {left.length} suggested detail{left.length > 1 ? 's are' : ' is'} not confirmed: {left.map((m) => `${m.value} (${m.label})`).join(', ')}.{' '}
+            <button onClick={() => copy(true)} className="font-medium text-fg underline underline-offset-4">Copy anyway</button>
+          </p>
+        )}
+        {error && <p className="mt-3 text-brand-red">{error}</p>}
 
-function Results({ r, type }: { r: Review; type: string }) {
-  if (r.before.abstain) return <p className="text-lg text-navy/70">The message was not scored: {r.before.abstain_reason}</p>
-  const after = r.after
-  const changed = !!after && after !== r.before
-  return (
-    <div>
-      <Eyebrow>Result</Eyebrow>
-      <div className="flex flex-wrap items-center gap-5 text-4xl font-semibold tracking-tight md:text-5xl">
-        <span className={lb(r.before.label).tone}>{lb(r.before.label).text}</span>
-        {changed && <><ArrowRight className="size-8 text-navy/25" /><span className={lb(after!.label).tone}>{lb(after!.label).text}</span></>}
+        {/* The coach is always here, not behind a button */}
+        <div className="mt-10 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-navy/10">
+          <h3 className="flex items-center gap-3 text-xl font-semibold tracking-tight text-brand-accent"><span className="h-6 w-1 rounded-full bg-brand-accent" /><MessageSquare className="size-5" /> Talk to the coach</h3>
+          <p className="mt-1 text-sm text-ink">Every change is scored again.</p>
+          <Chat history={s.history} busy={busy} onSend={ask} />
+        </div>
       </div>
 
-      {r.rewrite && <FillIn rewrite={r.rewrite.rewrite} type={type} base={after ?? r.before} />}
-
-      <section className="mt-16">
-        <h3 className="text-2xl font-semibold tracking-tight text-navy">Scores by dimension</h3>
-        <Dimensions before={r.before} after={changed ? after : null} />
-      </section>
-
-      {r.rewrite && r.rewrite.changes.length > 0 && (
-        <section className="mt-16">
-          <h3 className="text-2xl font-semibold tracking-tight text-navy">What changed and why</h3>
-          <ol className="mt-8 space-y-8">
-            {r.rewrite.changes.map((c, i) => {
-              const d = dimName(c.dimension)
-              const cites = [...new Set(c.card_ids.map((id) => r.rewrite!.cards.find((x) => x.id === id)?.source).filter(Boolean))]
-              return (
-                <li key={i} className="grid gap-4 md:grid-cols-[3rem_1fr]">
-                  <span className="text-2xl font-light tabular-nums text-brand-accent">{String(i + 1).padStart(2, '0')}</span>
-                  <div>
-                    <div className="text-xs font-semibold uppercase tracking-[0.16em] text-navy/45">{d.name}</div>
-                    <p className="mt-1.5 text-lg text-navy">{c.what}</p>
-                    <p className="mt-1 text-navy/60">{c.why}{cites.length > 0 && <span className="text-navy/45"> ({cites.join('; ')})</span>}</p>
-                  </div>
-                </li>
-              )
-            })}
-          </ol>
-        </section>
-      )}
+      {/* Right: the scores, always visible, with the choice of what to improve built in */}
+      <aside className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-navy/10 lg:sticky lg:top-28 lg:self-start">
+        <ScorePanel draft={s.judge} v={v} focus={focus} setFocus={setFocus} />
+        {changed && (
+          <button onClick={rewrite} disabled={!!busy}
+            className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-navy px-6 py-3 text-sm font-medium text-white hover:bg-navy/90 disabled:opacity-60">
+            <SlidersHorizontal className="size-4" /> Rewrite both versions with these
+          </button>
+        )}
+        <WhatChanged v={v} />
+      </aside>
     </div>
   )
 }
 
-function Dots({ dim, faded }: { dim: Dimension | undefined; faded?: boolean }) {
+function Chat({ history, busy, onSend }: { history: Turn[]; busy: string | null; onSend: (m: string) => void }) {
+  const [input, setInput] = useState('')
+  return (
+    <div className="mt-3">
+      <div className="space-y-3">
+        {history.map((t, i) => t.role === 'user'
+          ? <p key={i} className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md bg-navy px-4 py-2.5 text-[15px] text-white">{t.content}</p>
+          : <p key={i} className="max-w-[90%] text-[15px] text-fg">{t.content}</p>)}
+      </div>
+      <form onSubmit={(e) => { e.preventDefault(); if (input.trim()) { onSend(input.trim()); setInput('') } }}
+        className="mt-4 flex items-center gap-2 rounded-full px-4 ring-1 ring-navy/25 focus-within:ring-2 focus-within:ring-brand-accent/50">
+        <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="Ask for a change, give a missing detail, or ask why something scored low" maxLength={1500}
+          className="flex-1 bg-transparent py-3 text-[15px] text-fg outline-none placeholder:text-hint" />
+        <button type="submit" disabled={!!busy || !input.trim()} aria-label="Send" className="text-brand-accent disabled:text-hint"><Send className="size-5" /></button>
+      </form>
+    </div>
+  )
+}
+
+/** Before scoring: what Message Coach checks, so the right-hand side explains the tool instead of standing empty. */
+function WhatGetsChecked() {
+  const lists: [string, string[]][] = [
+    ['A good task instruction', ['Says what the finished work looks like', 'Gives a deadline', 'Explains why the work matters', 'Explains how to do it, if the task is new', 'Says when progress will be checked']],
+    ['Good performance feedback', ['Comments on the work, not the person', 'Says exactly what to keep or change', 'Compares the work with a goal or standard', 'Gives a clear next step', 'Avoids discouraging wording']],
+  ]
+  return (
+    <aside className="border-t border-navy/10 pt-8 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
+      <div className="text-xs font-semibold tracking-[0.16em] text-fg uppercase">What gets checked</div>
+      {lists.map(([t, items]) => (
+        <div key={t} className="mt-5">
+          <div className="font-semibold text-fg">{t}</div>
+          <ul className="mt-2 space-y-1.5">{items.map((x) => <li key={x} className="flex gap-3 text-[15px] text-fg"><span className="mt-2.5 h-px w-3 shrink-0 bg-brand-accent" />{x}</li>)}</ul>
+        </div>
+      ))}
+      <p className="mt-6 text-sm text-ink">Each part is scored 1 to 5 against workplace research. You get two improved versions and can refine either.</p>
+    </aside>
+  )
+}
+
+/** The scores, always visible: each part by name with the draft and this version side by side. The tick on each row
+ *  is the choice of what the versions should improve, so choosing happens where the scores are (H1 row 19). */
+function ScorePanel({ draft, v, focus, setFocus }: { draft: Judge; v: Version; focus: string[]; setFocus: (f: string[]) => void }) {
+  const [openKey, setOpenKey] = useState<string | null>(null)
+  return (
+    <div>
+      <h3 className="flex items-center gap-3 text-xl font-semibold tracking-tight text-brand-accent"><span className="h-6 w-1 rounded-full bg-brand-accent" />How it scores</h3>
+      <div className="mt-2 flex items-center gap-4 text-xs text-fg">
+        <span className="inline-flex items-center gap-1.5"><span className="h-2 w-5 rounded-full bg-navy/30" /> Your draft</span>
+        <span className="inline-flex items-center gap-1.5"><span className="h-2 w-5 rounded-full bg-brand-green" /> This version</span>
+      </div>
+      <ul className="mt-4 divide-y divide-navy/10 border-y border-navy/10">
+        {Object.entries(draft.dimensions).map(([k, d]) => {
+          const on = focus.includes(k)
+          const after = v.judge.dimensions[k]
+          return (
+            <li key={k} className="py-3.5">
+              <div className="flex items-start justify-between gap-3">
+                <button onClick={() => setOpenKey(openKey === k ? null : k)} aria-expanded={openKey === k} title="Show what the judge said"
+                  className="inline-flex items-center gap-1 text-left font-medium text-fg hover:text-brand-accent">
+                  {dimName(k)}<ChevronDown className={cn('size-3.5 transition-transform', openKey === k && 'rotate-180')} />
+                </button>
+                <label className="flex shrink-0 cursor-pointer items-center gap-1.5 text-xs font-medium text-fg" title="Tick to have the versions work on this part">
+                  <input type="checkbox" checked={on} onChange={() => setFocus(on ? focus.filter((f) => f !== k) : [...focus, k])} className="size-4 accent-[#17233B]" />
+                  Improve
+                </label>
+              </div>
+              <div className="mt-2 grid grid-cols-[4.5rem_1fr] items-center gap-y-1 text-xs text-fg">
+                <span>Draft</span><Bars dim={d} faded />
+                <span>Version</span><Bars dim={after} />
+              </div>
+              {openKey === k && after?.note && <p className="mt-2 text-sm leading-snug text-ink">{after.note}</p>}
+            </li>
+          )
+        })}
+      </ul>
+      <p className="mt-3 text-xs text-ink">Click a part to see why it scored that way. Ticked parts are what the versions work on; low scores are ticked for you.</p>
+    </div>
+  )
+}
+
+/** What the version changed and the research behind it, one click away under the scores. */
+function WhatChanged({ v }: { v: Version }) {
+  const cites = [...new Set(v.changes.flatMap((c) => c.card_ids.map((id) => v.cards[id]).filter(Boolean)))]
+  if (!v.changes.length && !v.warnings.length) return null
+  return (
+    <details className="mt-6 group">
+      <summary className="flex cursor-pointer list-none items-center gap-1.5 text-sm font-medium text-fg hover:text-brand-accent">
+        <ChevronDown className="size-4 transition-transform group-open:rotate-180" /> What changed, and the research behind it
+      </summary>
+      <ul className="mt-3 space-y-2">{v.changes.map((c, i) => <li key={i} className="text-sm text-fg"><b>{dimName(c.dimension)}.</b> {c.what} <span className="text-ink">{c.why}</span></li>)}</ul>
+      {cites.length > 0 && <p className="mt-3 text-xs text-ink">Research: {cites.join('; ')}</p>}
+      {v.warnings.map((w) => <p key={w} className="mt-3 text-sm text-note">{w}</p>)}
+    </details>
+  )
+}
+
+function Bars({ dim, faded }: { dim: Dimension | undefined; faded?: boolean }) {
   const value = dim?.score
-  if (value === null || value === undefined)
-    return <span className={cn('text-sm', dim?.status === 'pending' ? 'text-[#9a6c0e]' : 'text-navy/35', faded && 'opacity-60')}>{dim?.status === 'pending' ? 'Pending your details' : 'Not applicable'}</span>
+  if (value === null || value === undefined) return <span className="text-sm text-ink">Not applicable</span>
   const tone = value >= 4 ? 'bg-brand-green' : value === 3 ? 'bg-brand-gold' : 'bg-brand-red'
   return (
     <span className={cn('inline-flex items-center gap-3', faded && 'opacity-45')}>
       <span className="flex gap-1">{[1, 2, 3, 4, 5].map((i) => <span key={i} className={cn('h-2 w-5 rounded-full', i <= value ? tone : 'bg-navy/10')} />)}</span>
-      <span className="w-3 text-sm font-semibold tabular-nums text-navy">{value}</span>
+      <span className="text-sm font-semibold tabular-nums text-fg">{value}</span>
     </span>
-  )
-}
-
-const quote = (v: Dimension | undefined) => {
-  const ev = ([] as string[]).concat(v?.evidence ?? []).filter(Boolean)
-  return ev.length ? ev.map((e) => `“${e}”`).join('  ') : v?.note
-}
-
-function Dimensions({ before, after, legend = 'Faded bar: your draft. Solid bar: the revision.', quoteAfter = false }: { before: Judge; after: Judge | null; legend?: string; quoteAfter?: boolean }) {
-  return (
-    <div className="mt-8 divide-y divide-navy/10 border-y border-navy/10">
-      {Object.entries(before.dimensions).map(([k, v]) => {
-        const d = dimName(k)
-        return (
-          <div key={k} className="grid gap-4 py-6 md:grid-cols-[14rem_1fr_auto] md:items-center">
-            <div><div className="font-semibold text-navy">{d.name}</div><div className="text-xs text-navy/40">{d.code}</div></div>
-            <p className="text-[15px] leading-relaxed text-navy/60">{quote(quoteAfter && after ? after.dimensions[k] : v)}</p>
-            <div className="flex flex-col gap-2 md:items-end">
-              <Dots dim={v} faded={!!after} />
-              {after && <Dots dim={after.dimensions[k]} />}
-            </div>
-          </div>
-        )
-      })}
-      {after && <p className="py-3 text-xs text-navy/45">{legend}</p>}
-    </div>
   )
 }

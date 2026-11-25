@@ -11,6 +11,11 @@
     --color-brand-green: var(--brand-green);
     --color-brand-gold: var(--brand-gold);
     --color-brand-accent: var(--brand-accent);
+    --color-fg: var(--fg);
+    --color-ink: var(--ink);
+    --color-note: var(--note);
+    --color-hint: var(--hint);
+    --color-ondark: var(--ondark);
     --font-heading: var(--font-sans);
     --font-sans: 'Inter Variable', system-ui, sans-serif;
     --color-sidebar-ring: var(--sidebar-ring);
@@ -60,22 +65,27 @@
     --brand-green: #198754;
     --brand-gold: #E9B44C;
     --brand-accent: #00754A; /* accent green, sampled from a Gallup web page screenshot (G2 row 9) */
+    --fg: #111111;       /* headings and body text (G2 row 21) */
+    --ink: #2A2A2A;      /* supporting text: a softer black, never faded */
+    --note: #8A5A00;     /* notes and disclaimers, a dark cousin of the brand gold */
+    --hint: #555555;     /* placeholders only */
+    --ondark: #E3E9F4;   /* supporting text on navy: almost white */
     --on-dark-red: #FF8A80;   /* red and green text on navy */
     --on-dark-green: #7FD8A8;
     --background: #F5F7FA;
-    --foreground: #17233B;
+    --foreground: #111111;
     --card: #FFFFFF;
-    --card-foreground: #17233B;
+    --card-foreground: #111111;
     --popover: #FFFFFF;
-    --popover-foreground: #17233B;
+    --popover-foreground: #111111;
     --primary: #17233B;
     --primary-foreground: #FFFFFF;
     --secondary: #EEF1F6;
-    --secondary-foreground: #17233B;
+    --secondary-foreground: #111111;
     --muted: #EEF1F6;
-    --muted-foreground: #5B6576;
+    --muted-foreground: #555555;
     --accent: #EEF1F6;
-    --accent-foreground: #17233B;
+    --accent-foreground: #111111;
     --destructive: #C62828;
     --border: #E2E6ED;
     --input: #D6DBE4;

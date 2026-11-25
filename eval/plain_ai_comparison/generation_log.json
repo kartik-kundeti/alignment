@@ -1,0 +1,57 @@
+{
+  "date": "2026-11-23",
+  "model": "gpt-5.4",
+  "seed": 20261123,
+  "system_prompt": "You write realistic workplace messages for a research dataset. Write exactly what the described person would send, in their own voice and habits. Do not make it a model example of good communication. Use made-up first names only, no real people, phone numbers or email addresses. Return one JSON object with a single key \"message\".",
+  "factors": {
+    "workplaces": [
+      "regional bank operations team",
+      "hospital billing office (no patient details)",
+      "warehouse",
+      "customer support center",
+      "software team",
+      "retail store",
+      "accounting team",
+      "marketing agency",
+      "manufacturing plant",
+      "HR operations team"
+    ],
+    "senders": [
+      "team lead",
+      "shift supervisor",
+      "department manager",
+      "project manager",
+      "store manager"
+    ],
+    "channels": [
+      "email",
+      "Teams or Slack chat message"
+    ],
+    "habits": [
+      "types fast with abbreviations",
+      "is very terse",
+      "writes casually",
+      "writes in a neutral, ordinary way"
+    ],
+    "states": [
+      "is rushed and writing between meetings",
+      "is covering for another manager this week",
+      "is in a good mood",
+      "has a lot on their plate today"
+    ],
+    "work_items": [
+      "a report",
+      "a customer call",
+      "a spreadsheet",
+      "a shift they ran",
+      "a client email they sent",
+      "a presentation draft"
+    ],
+    "work_quality": [
+      "went well",
+      "had a few problems",
+      "was mixed"
+    ]
+  },
+  "note": "New drafts for this comparison only. Not in the calibration or accuracy sets."
+}

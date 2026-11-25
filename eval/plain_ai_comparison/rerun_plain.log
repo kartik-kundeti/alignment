@@ -1,0 +1,14 @@
+CMP-TI-01 plain {'label': 'needs_work', 'mean': 2.25}
+CMP-TI-02 plain {'label': 'needs_work', 'mean': 2.5}
+CMP-TI-03 plain {'label': 'needs_work', 'mean': 2.25}
+CMP-TI-04 plain {'label': 'needs_work', 'mean': 2.75}
+CMP-TI-05 plain {'label': 'needs_work', 'mean': 2.25}
+CMP-PF-01 plain {'label': 'good', 'mean': 4.6}
+CMP-PF-02 plain {'label': 'good', 'mean': 4.8}
+CMP-PF-03 plain {'label': 'good', 'mean': 5.0}
+CMP-PF-04 plain {'label': 'good', 'mean': 4.2}
+CMP-PF-05 plain {'label': 'good', 'mean': 4.2}
+CMP-PF-01 commsalign ['here’s']
+CMP-PF-05 plain_ai ['here’s']
+CMP-PF-05 commsalign ['here’s']
+tells found: 3

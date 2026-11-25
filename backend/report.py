@@ -77,10 +77,10 @@ def _frame(canvas, doc):
     canvas.drawString(MARGIN + 0.32 * inch, PAGE_H - 0.35 * inch, "CommsAlign")
     canvas.setFillColor(GOLD)
     canvas.setFont("Helvetica", 9)
-    canvas.drawRightString(PAGE_W - MARGIN, PAGE_H - 0.35 * inch, "Team Diagnostic brief")
+    canvas.drawRightString(PAGE_W - MARGIN, PAGE_H - 0.35 * inch, getattr(doc, "band_label", "Team Diagnostic brief"))
     canvas.setFillColor(MUTED)
     canvas.setFont("Helvetica", 7.5)
-    canvas.drawString(MARGIN, 0.45 * inch, f"Generated {date.today():%B %d, %Y}. Simulated demonstration data.")
+    canvas.drawString(MARGIN, 0.45 * inch, f"Generated {date.today():%B %d, %Y}. {getattr(doc, 'data_note', 'Simulated demonstration data.')}")
     canvas.drawRightString(PAGE_W - MARGIN, 0.45 * inch, f"Page {doc.page}")
     canvas.restoreState()
 
@@ -198,7 +198,7 @@ def _focus(themes: list[dict], heading_note: str) -> list:
         return out + [box]
     for i, t in enumerate(themes, start=1):
         status_col = "#C62828" if t["status"] == "Clear gap" else "#9a6c0e"
-        title = Paragraph(f"<font color='#17233B'>{i:02d}</font>&nbsp;&nbsp;{t['label']}&nbsp;&nbsp;"
+        title = Paragraph(f"<font color='#17233B'>{chr(64 + i)}</font>&nbsp;&nbsp;{t['label']}&nbsp;&nbsp;"
                           f"<font size=8 color='{status_col}'>{t['status']}</font>", s["h3"])
         score = Paragraph(f"<b><font size=14>{t['mean']:.2f}</font></b><br/><font size=7.5 color='#5B6576'>company {t['company']:.2f}</font>"
                           f"<br/><font size=8 color='#C62828'><b>-{t['gap']:.2f}</b></font>", ParagraphStyle("r", parent=s["body"], alignment=2))
@@ -207,7 +207,7 @@ def _focus(themes: list[dict], heading_note: str) -> list:
         cites = "; ".join(dict.fromkeys(e["source"] for e in t["evidence"]))
         inner = Table([[practice, ask]], colWidths=[(WIDTH - 1.1 * inch) / 2] * 2)
         inner.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 0)]))
-        body = [title, Spacer(1, 6), inner, Spacer(1, 4), Paragraph(f"Research: {cites}", s["small"])]
+        body = [title, *_q12_line(t, s), Spacer(1, 6), inner, Spacer(1, 4), Paragraph(f"Research: {cites}", s["small"])]
         if t.get("teams"):
             body.insert(3, Paragraph(f"Shared by {len(t['teams'])} teams in the department.", s["small"]))
         row = Table([[body, score]], colWidths=[WIDTH - 1.1 * inch, 1.1 * inch])
@@ -216,6 +216,15 @@ def _focus(themes: list[dict], heading_note: str) -> list:
                                  ("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 0)]))
         out.append(KeepTogether(row))
     return out
+
+
+def _q12_line(t: dict, s: dict) -> list:
+    """The Q12 item an area comes from, word for word (Gallup's Employee Engagement Hierarchy, p. 1)."""
+    q = t.get("q12") or {}
+    if not q.get("id"):
+        return []
+    text = f" {q['text']}" if q.get("text") else ""
+    return [Spacer(1, 2), Paragraph(f"<b>{q['id']}</b>{text}", s["small"])]
 
 
 def _method(floor: float, minimum: int) -> list:
@@ -233,12 +242,13 @@ def _dot_color(a: dict) -> colors.Color:
     return GREEN if a["gap"] <= 0 else GREY
 
 
-def group_pdf(g: dict, order: list[str], rules: dict) -> bytes:
+def group_pdf(g: dict, order: list[str], rules: dict, data_note: str = "Simulated demonstration data.") -> bytes:
     """Brief for one team or department, from the backend's group result."""
     s = _styles()
     buf = io.BytesIO()
     doc = SimpleDocTemplate(buf, pagesize=letter, leftMargin=MARGIN, rightMargin=MARGIN, topMargin=0.85 * inch,
                             bottomMargin=0.75 * inch, title=f"CommsAlign brief, {g['name']}", author="CommsAlign")
+    doc.data_note = data_note
     rank = {t["item_id"]: t for t in g["themes"]}
     areas = [{**a, "rank": rank.get(a["item_id"], {}).get("rank"), "status": rank.get(a["item_id"], {}).get("status", a["status"])}
              for a in sorted(g["areas"], key=lambda a: order.index(a["item_id"]))]
@@ -271,13 +281,14 @@ def group_pdf(g: dict, order: list[str], rules: dict) -> bytes:
     return buf.getvalue()
 
 
-def company_pdf(c: dict, o: dict) -> bytes:
+def company_pdf(c: dict, o: dict, data_note: str = "Simulated demonstration data.") -> bytes:
     """Brief for the whole company, from the backend's company and overview results."""
     s = _styles()
     rules, order = o["rules"], [a["item_id"] for a in o["areas"]]
     buf = io.BytesIO()
     doc = SimpleDocTemplate(buf, pagesize=letter, leftMargin=MARGIN, rightMargin=MARGIN, topMargin=0.85 * inch,
                             bottomMargin=0.75 * inch, title="CommsAlign brief, whole company", author="CommsAlign")
+    doc.data_note = data_note
     people = sum(t["respondents"] for t in o["teams"])
     under = sum(1 for a in c["scorecard"] if a["company"] < rules["floor"])
     with_clear = sum(1 for r in c["heatmap"] if any(x["theme"] == "Clear gap" for x in r["cells"].values()))
@@ -303,13 +314,100 @@ def company_pdf(c: dict, o: dict) -> bytes:
     for i, f in enumerate(focus, start=1):
         cites = "; ".join(dict.fromkeys(e["source"] for e in f["evidence"]))
         story.append(KeepTogether([
-            Paragraph(f"<font color='#17233B'>{i:02d}</font>&nbsp;&nbsp;{f['label']}&nbsp;&nbsp;"
+            Paragraph(f"<font color='#17233B'>{chr(64 + i)}</font>&nbsp;&nbsp;{f['label']}&nbsp;&nbsp;"
                       f"<font size=8 color='#C62828'>Clear gap in {len(f['teams_clear'])} teams</font>", s["h3"]),
-            Spacer(1, 4), *[Paragraph(f"- {p}", s["body"]) for p in f["practice"]],
+            *_q12_line(f, s), Spacer(1, 4), *[Paragraph(f"- {p}", s["body"]) for p in f["practice"]],
             Spacer(1, 3), Paragraph(f"“{f['question']}”", s["quote"]),
             Paragraph(f"Research: {cites}", s["small"]), Spacer(1, 10)]))
     story += [Paragraph("Every team", s["h2"]),
               _grid([{"label": r["team"].replace(f"{r['department']} ", ""), "sub": r["department"], "cells": r["cells"]} for r in c["heatmap"]], order),
               Spacer(1, 4), _grid_key(), *_method(rules["floor"], rules["minimum"])]
+    doc.build(story, onFirstPage=_frame, onLaterPages=_frame)
+    return buf.getvalue()
+
+
+# ---------- Action plan (DECISIONS.md H1 row 10) ----------
+
+def _esc(t) -> str:
+    from xml.sax.saxutils import escape
+    return escape(str(t or ""))
+
+
+def action_plan_pdf(plan: dict, ideas: dict, record: dict, data_note: str = "Simulated demonstration data.") -> bytes:
+    """The team's action plan: what the team decided first, then the meeting guide with every source labelled."""
+    s = _styles()
+    buf = io.BytesIO()
+    doc = SimpleDocTemplate(buf, pagesize=letter, leftMargin=MARGIN, rightMargin=MARGIN, topMargin=0.85 * inch,
+                            bottomMargin=0.75 * inch, title=f"CommsAlign action plan, {plan['team']}", author="CommsAlign")
+    doc.band_label = "Team action plan"
+    doc.data_note = data_note
+    small = lambda t: Paragraph(t, s["small"])
+    story: list = [Paragraph(f"{_esc(plan.get('department'))} department", s["kicker"]),
+                   Paragraph(f"Action plan: {_esc(plan['team'])}", s["h1"]), Spacer(1, 6),
+                   Paragraph("A draft for the team's State of the Team conversation. The team chooses the item, the "
+                             "actions and the owners. Labels show where each part comes from.", s["sub"])]
+
+    rec = record or {}
+    actions = [a for a in rec.get("actions", []) if any(str(a.get(k, "")).strip() for k in ("action", "owner", "date"))]
+    story.append(Paragraph("What the team decided", s["h2"]))
+    if rec.get("goal") or rec.get("item") or actions or rec.get("checkin"):
+        story += [Paragraph(f"<b>Performance goal.</b> {_esc(rec.get('goal')) or '-'}", s["body"]), Spacer(1, 3),
+                  Paragraph(f"<b>Item to focus on.</b> {_esc(rec.get('item')) or '-'}", s["body"]), Spacer(1, 6)]
+        if actions:
+            rows = [["Action", "Owner", "By"]] + [[Paragraph(_esc(a.get("action")), s["body"]), Paragraph(_esc(a.get("owner")), s["body"]),
+                                                  Paragraph(_esc(a.get("date")), s["body"])] for a in actions]
+            t = Table(rows, colWidths=[WIDTH * 0.62, WIDTH * 0.22, WIDTH * 0.16])
+            t.setStyle(TableStyle([("FONT", (0, 0), (-1, 0), "Helvetica-Bold", 8), ("TEXTCOLOR", (0, 0), (-1, 0), MUTED),
+                                   ("LINEBELOW", (0, 0), (-1, -1), 0.5, LINE), ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                                   ("TOPPADDING", (0, 0), (-1, -1), 4), ("BOTTOMPADDING", (0, 0), (-1, -1), 4)]))
+            story.append(t)
+        if rec.get("checkin"):
+            story += [Spacer(1, 6), Paragraph(f"<b>Check-in rhythm.</b> {_esc(rec.get('checkin'))}", s["body"])]
+    else:
+        story.append(Paragraph("Not filled in yet. Use the Record tab after the team conversation.", s["sub"]))
+
+    story += [Paragraph("Before the meeting", s["h2"]), Paragraph(_esc(plan["notes"]["choice"]), s["sub"])]
+    if not plan["candidates"]:
+        story.append(Paragraph("No area is flagged for this team. Use Gallup's steps to choose an item with the team, "
+                               "and protect the strength below.", s["body"]))
+    for c in plan["candidates"]:
+        flags = [c["status"] or ""] + (["check with the team first"] if c["check_first"] else []) + (["close to 4"] if c["close_to_4"] else [])
+        story.append(Paragraph(f"<b>{_esc(c['area'])}</b>  {c['mean']:.2f} vs company {c['company']:.2f} ({c['diff']:+.2f}). "
+                               f"{_esc('; '.join(f for f in flags if f))}.", s["body"]))
+    st = plan["strength"]
+    story += [Spacer(1, 4), Paragraph(f"<b>{_esc(st['area'])}</b> {st['mean']:.2f} ({st['diff']:+.2f}). {_esc(st['label'])}", s["body"]),
+              Spacer(1, 4), small(_esc(plan["notes"]["comparison"])), small(_esc(plan["notes"]["anonymity"]))]
+
+    for step in plan["steps"]:
+        block = [Paragraph(f"Step {step['n']}. {_esc(step['title'])}", s["h2"]), Paragraph(_esc(step["instruction"]), s["body"])]
+        block += [Paragraph(f"&bull; {_esc(q)}", s["body"]) for q in step["questions"]]
+        block.append(small(_esc(step['citation'])))
+        story += block
+        if step["n"] != 3:
+            continue
+        for c in plan["candidates"]:
+            part = [Spacer(1, 6), Paragraph(_esc(c["area"]), s["h3"]),
+                    Paragraph("<b>What to practise</b> (team research): " + _esc("; ".join(c["habits"])), s["body"]),
+                    Paragraph(f"<b>Ask the team</b> (team research): <i>{_esc(c['our_question'])}</i>", s["body"])]
+            if c["gallup_questions"]:
+                part.append(Paragraph(f"<b>Gallup's questions for this item</b> ({_esc(plan['sources']['g03_items'])}):", s["body"]))
+                part += [Paragraph(f"&bull; {_esc(q)}", s["body"]) for q in c["gallup_questions"]]
+            for i in (ideas or {}).get("areas", {}).get(c["area_id"], []):
+                cites = "; ".join(_esc((ideas.get("citations") or {}).get(x, x)) for x in i["citations"])
+                part.append(Paragraph(f"<b>Starter idea</b> (model suggestion): {_esc(i['text'])} "
+                                      f"<font color='#5B6576'>Habit: {_esc(i['habit'])}. Sources: {cites}.</font>", s["body"]))
+            lims = [f["limits"] for f in c["findings"]][:2]
+            if lims:
+                part.append(small("Limits of the research: " + _esc(" ".join(lims))))
+            story.append(KeepTogether(part[:4]))
+            story += part[4:]
+
+    story.append(Paragraph("Follow-up", s["h2"]))
+    story += [Paragraph(f"&bull; {_esc(f['text'])} <font color='#5B6576'>({_esc(f['citation'])})</font>", s["body"]) for f in plan["follow_up"]]
+    story.append(Paragraph("Then, at the next survey round, look at the same items again. Gallup's advice is to focus on how "
+                           "the team works rather than the score, and a change in scores does not by itself show what caused it.", s["sub"]))
+    story.append(Paragraph("Five signs of an effective conversation", s["h2"]))
+    story += [Paragraph(f"{i + 1}. {_esc(x)}", s["body"]) for i, x in enumerate(plan["five_signs"]["signs"])]
+    story.append(small(_esc(plan['five_signs']['citation'])))
     doc.build(story, onFirstPage=_frame, onLaterPages=_frame)
     return buf.getvalue()

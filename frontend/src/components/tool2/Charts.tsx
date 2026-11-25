@@ -5,11 +5,12 @@ import type { AreaResult, Cell, Company } from '@/lib/api'
 import { usePalette, type Palette } from '@/lib/colorblind'
 import { cn } from '@/lib/utils'
 
-const NAVY = '#17233B'
+const NAVY = '#17233B'   // marks: company circles, team dots
+const TEXT = '#111111'   // all chart text (G2 row 21)
 const GOLD = '#E9B44C'
 
 const GREY = '#8A94A6'
-const MUTED = '#5B6576'
+const MUTED = '#2A2A2A'   // supporting chart text (G2 row 21)
 const FONT = "'Inter Variable', system-ui, sans-serif"
 
 /** Short column names for the grids; the full label shows on hover. */
@@ -43,11 +44,11 @@ export function Scorecard({ areas, order, floor }: { areas: AreaResult[]; order:
       style={{ height: 52 * rows.length + 60 }}
       opts={{ renderer: 'canvas' }}
       option={{
-        textStyle: { fontFamily: FONT, color: NAVY },
+        textStyle: { fontFamily: FONT, color: TEXT },
         animation: false,
         grid: { left: 8, right: 30, top: 20, bottom: 40, containLabel: true },
         xAxis: axisX('Average score (1 to 5 scale, axis starts at 2.5)'),
-        yAxis: { type: 'category', data: labels, inverse: true, axisTick: { show: false }, axisLine: { show: false }, axisLabel: { color: NAVY, fontSize: 13, fontWeight: 600 } },
+        yAxis: { type: 'category', data: labels, inverse: true, axisTick: { show: false }, axisLine: { show: false }, axisLabel: { color: TEXT, fontSize: 13, fontWeight: 600 } },
         tooltip: {
           trigger: 'item',
           formatter: (p: { dataIndex: number }) => {
@@ -75,7 +76,7 @@ export function Scorecard({ areas, order, floor }: { areas: AreaResult[]; order:
           {
             name: 'This group', type: 'scatter', symbolSize: 17, z: 3,
             data: rows.map((a, i) => ({ value: [a.mean, i], itemStyle: { color: dotColor(a, pal), opacity: 1 }, label: { position: a.mean < a.company ? 'left' : 'right' } })),
-            label: { show: true, position: 'right', distance: 10, formatter: (p: { value: number[] }) => p.value[0].toFixed(2), color: NAVY, fontWeight: 600, fontSize: 12 },
+            label: { show: true, position: 'right', distance: 10, formatter: (p: { value: number[] }) => p.value[0].toFixed(2), color: TEXT, fontWeight: 600, fontSize: 12 },
           },
         ],
       }}
@@ -92,11 +93,11 @@ export function CompanyRange({ data, floor }: { data: Company['scorecard']; floo
       style={{ height: 56 * data.length + 60 }}
       opts={{ renderer: 'canvas' }}
       option={{
-        textStyle: { fontFamily: FONT, color: NAVY },
+        textStyle: { fontFamily: FONT, color: TEXT },
         animation: false,
         grid: { left: 8, right: 30, top: 20, bottom: 40, containLabel: true },
         xAxis: axisX('Average score (1 to 5 scale, axis starts at 2.5)'),
-        yAxis: { type: 'category', data: labels, inverse: true, axisTick: { show: false }, axisLine: { show: false }, axisLabel: { color: NAVY, fontSize: 13, fontWeight: 600 } },
+        yAxis: { type: 'category', data: labels, inverse: true, axisTick: { show: false }, axisLine: { show: false }, axisLabel: { color: TEXT, fontSize: 13, fontWeight: 600 } },
         tooltip: {
           trigger: 'item',
           formatter: (p: { dataIndex: number }) => {
@@ -125,7 +126,7 @@ export function CompanyRange({ data, floor }: { data: Company['scorecard']; floo
           {
             type: 'scatter', symbolSize: 17, z: 3, itemStyle: { color: NAVY, borderColor: '#fff', borderWidth: 2, opacity: 1 },
             data: data.map((a, i) => [a.company, i]),
-            label: { show: true, position: 'top', distance: 8, formatter: (p: { value: number[] }) => p.value[0].toFixed(2), color: NAVY, fontWeight: 600, fontSize: 12 },
+            label: { show: true, position: 'top', distance: 8, formatter: (p: { value: number[] }) => p.value[0].toFixed(2), color: TEXT, fontWeight: 600, fontSize: 12 },
             markLine: floorLine(floor),
           },
         ],
@@ -136,9 +137,9 @@ export function CompanyRange({ data, floor }: { data: Company['scorecard']; floo
 
 /** Cell colour: red below the company average, green above, stronger with distance. */
 function tint(diff: number, p: Palette) {
-  if (Math.abs(diff) < 0.05) return { background: '#F5F7FA', color: NAVY }
+  if (Math.abs(diff) < 0.05) return { background: '#F5F7FA', color: TEXT }
   const alpha = 0.12 + Math.min(Math.abs(diff) / 0.7, 1) * 0.78
-  return { background: `rgba(${diff < 0 ? p.redRgb : p.greenRgb},${alpha})`, color: alpha > 0.55 ? '#fff' : NAVY }
+  return { background: `rgba(${diff < 0 ? p.redRgb : p.greenRgb},${alpha})`, color: alpha > 0.55 ? '#fff' : TEXT }
 }
 
 export type GridRow = { key: string; label: string; sub?: string; to?: string; group?: string; cells: Record<string, Cell> }
@@ -153,7 +154,7 @@ export function Grid({ rows, areas }: { rows: GridRow[]; areas: AreaRef[] }) {
           <tr>
             <th />
             {areas.map((a) => (
-              <th key={a.item_id} title={a.label} className="px-1 pb-2 text-center align-bottom text-xs font-semibold text-navy/70">{SHORT[a.item_id] ?? a.label}</th>
+              <th key={a.item_id} title={a.label} className="px-1 pb-2 text-center align-bottom text-xs font-semibold text-ink">{SHORT[a.item_id] ?? a.label}</th>
             ))}
           </tr>
         </thead>
@@ -162,16 +163,16 @@ export function Grid({ rows, areas }: { rows: GridRow[]; areas: AreaRef[] }) {
             const head = r.group && r.group !== rows[i - 1]?.group ? r.group : null
             return [
               head && (
-                <tr key={`g-${head}`}><td colSpan={areas.length + 1} className="pt-5 pb-1 text-xs font-semibold uppercase tracking-[0.16em] text-navy/40">{head}</td></tr>
+                <tr key={`g-${head}`}><td colSpan={areas.length + 1} className="pt-5 pb-1 text-xs font-semibold uppercase tracking-[0.16em] text-fg">{head}</td></tr>
               ),
               <tr key={r.key}>
                 <td className="pr-4 whitespace-nowrap">
-                  {r.to ? <Link to={r.to} className="font-medium text-navy hover:text-brand-accent">{r.label}</Link> : <span className="font-medium text-navy">{r.label}</span>}
-                  {r.sub && <div className="text-xs text-navy/40">{r.sub}</div>}
+                  {r.to ? <Link to={r.to} className="font-medium text-fg hover:text-brand-accent">{r.label}</Link> : <span className="font-medium text-fg">{r.label}</span>}
+                  {r.sub && <div className="text-xs text-ink">{r.sub}</div>}
                 </td>
                 {areas.map((a) => {
                   const c = r.cells[a.item_id]
-                  if (!c) return <td key={a.item_id} className="rounded-md bg-navy/5 text-center text-xs text-navy/30">n/a</td>
+                  if (!c) return <td key={a.item_id} className="rounded-md bg-navy/5 text-center text-xs text-hint">n/a</td>
                   return (
                     <td key={a.item_id} style={tint(c.diff, pal)} title={`${a.label}: ${c.mean.toFixed(2)} (${c.diff >= 0 ? '+' : ''}${c.diff.toFixed(2)} vs company)${c.theme ? `, ${c.theme}` : ''}`}
                       className={cn('h-11 min-w-20 rounded-md text-center text-sm font-semibold tabular-nums', c.theme && 'ring-2 ring-inset', c.theme === 'Clear gap' ? 'ring-navy' : c.theme ? 'ring-brand-gold' : '')}>
@@ -184,7 +185,7 @@ export function Grid({ rows, areas }: { rows: GridRow[]; areas: AreaRef[] }) {
           })}
         </tbody>
       </table>
-      <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-navy/60">
+      <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-ink">
         <span className="inline-flex items-center gap-2">
           <span className="h-3 w-24 rounded-full" style={{ background: `linear-gradient(90deg, rgba(${pal.redRgb},.9), #F5F7FA, rgba(${pal.greenRgb},.9))` }} />
           Below company, above company
