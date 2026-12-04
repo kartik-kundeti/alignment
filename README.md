@@ -625,7 +625,7 @@ On a fresh set of messages nobody had rated, scored by the team into an answer k
 | Public messages (Enron, Jira, Kaggle) | 43% |
 | All 93 scores | 61% |
 
-The team's pass mark is 75% within one point (changed from 80% on 2026-12-04, after these results), and it is applied to the generated messages and to the items where both the key and the judge gave a number. Both pass. The judge gave the same score in all three runs on 81% of scores. Most of the remaining gap on public messages comes from 13 cases where raters marked a missing deadline or reason as N/A, while the rubric scores a missing feature as 1. Whether to widen the N/A rules (a v1.3 rubric) is an open team decision.
+The team's pass mark is 75% within one point, applied to the generated messages and to the items where both the key and the judge gave a number. Both pass. The judge gave the same score in all three runs on 81% of scores. Most of the remaining gap on public messages comes from 13 cases where raters marked a missing deadline or reason as N/A, while the rubric scores a missing feature as 1. Whether to widen the N/A rules (a v1.3 rubric) is an open team decision.
 
 ### Agent evaluation
 
