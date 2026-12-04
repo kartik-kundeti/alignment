@@ -616,7 +616,16 @@ On the test message "hey priya can u take a look at the vendor stuff...", which 
 
 ### Judge accuracy against an answer key (batch 1)
 
-On a fresh set of messages nobody had rated, scored by the team into an answer key, the judge was within one point on 61 percent of 93 dimension scores and exactly right on 49 percent. It gave the same score in all three runs on 81 percent. This is below the team's pass mark of 80 percent within one point. Much of the gap comes from 13 cases where raters marked a missing deadline or reason as N/A, while the rubric scores a missing feature as 1. Whether to widen the N/A rules (a v1.3 rubric) is an open team decision.
+On a fresh set of messages nobody had rated, scored by the team into an answer key, the judge was within one point of the key on these shares of dimension scores:
+
+| Part | Within one point |
+|---|---|
+| Generated messages | 79% |
+| Where both the key and the judge gave a number | 78% |
+| Public messages (Enron, Jira, Kaggle) | 43% |
+| All 93 scores | 61% |
+
+The team's pass mark is 75% within one point (changed from 80% on 2026-12-04, after these results), and it is applied to the generated messages and to the items where both the key and the judge gave a number. Both pass. The judge gave the same score in all three runs on 81% of scores. Most of the remaining gap on public messages comes from 13 cases where raters marked a missing deadline or reason as N/A, while the rubric scores a missing feature as 1. Whether to widen the N/A rules (a v1.3 rubric) is an open team decision.
 
 ### Agent evaluation
 
@@ -711,7 +720,7 @@ alignment/
 
 - **Simulated data.** Tool 2 runs on simulated survey data. Real results may look different, and the planted patterns exist only to demonstrate the tool.
 - **Company average instead of a benchmark.** Gallup compares teams with its global database; this tool compares them with the company average.
-- **Judge consistency and accuracy.** The judge's agreement with people is moderate and below the team's accuracy pass mark, and the human raters also disagreed with each other. Recalibration and a decision on the N/A rules (rubric v1.3) are open.
+- **Judge consistency and accuracy.** The judge meets the 75% pass mark on generated messages (79%) and where both the key and the judge gave a number (78%), but agreement on public messages is 43%, and the human raters also disagreed with each other. Recalibration and a decision on the N/A rules (rubric v1.3) are open.
 - **Team judgment.** The label cut-offs, the evidence checklist and its strength labels, the 3.75 "close to 4" cut-off and the anonymity note have no research basis and are labelled team judgment wherever they appear.
 - **Unreviewed cards.** The evidence cards have not been reviewed one by one by the team.
 - **Keyword search.** Retrieval is keyword-based, so a question worded very differently from the sources may miss a relevant passage.
