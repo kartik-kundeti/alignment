@@ -1,0 +1,177 @@
+KAGGLE-00026 performance_feedback flags: 0
+KAGGLE-00027 performance_feedback flags: 0
+KAGGLE-00028 performance_feedback flags: 0
+KAGGLE-00029 performance_feedback flags: 0
+KAGGLE-00030 performance_feedback flags: 0
+KAGGLE-00031 performance_feedback flags: 0
+KAGGLE-00032 performance_feedback flags: 0
+KAGGLE-00033 performance_feedback flags: 0
+KAGGLE-00034 performance_feedback flags: 0
+KAGGLE-00035 performance_feedback flags: 0
+KAGGLE-00036 performance_feedback flags: 0
+KAGGLE-00037 performance_feedback flags: 0
+KAGGLE-00038 performance_feedback flags: 0
+KAGGLE-00039 performance_feedback flags: 0
+KAGGLE-00040 performance_feedback flags: 0
+KAGGLE-00041 performance_feedback flags: 0
+KAGGLE-00042 performance_feedback flags: 0
+KAGGLE-00043 performance_feedback flags: 0
+KAGGLE-00044 performance_feedback flags: 0
+KAGGLE-00045 performance_feedback flags: 0
+Review workbook: D:\MSBA_Sem3\Practicum_Agent\data\interim\kaggle_review.xlsx
+KAGGLE-00026 performance_feedback fit - It directly addresses the employee about job performance and critiques past work without assigning a specific task.
+KAGGLE-00027 performance_feedback fit - It directly addresses the reader with workplace-style performance criticism and no request for new work.
+KAGGLE-00028 performance_feedback fit - It directly criticizes the reader’s past work performance without assigning a new task.
+KAGGLE-00029 performance_feedback no - It is workplace performance feedback, but it mainly describes Alecia in the third person rather than directly asking the reader to do a task or commenting clearly to them.
+KAGGLE-00030 performance_feedback no - It describes a third employee's work performance rather than addressing the reader.
+KAGGLE-00031 performance_feedback fit - It directly addresses an employee about workplace performance, requests improved contributions, and evaluates past work.
+KAGGLE-00032 performance_feedback fit - It directly addresses an employee about workplace performance and feedback, without assigning a specific task.
+KAGGLE-00033 performance_feedback no - It discusses an employee at work and tells the reader to find someone else, but it mainly describes a third person rather than the reader’s work.
+KAGGLE-00034 performance_feedback fit - It directly praises the reader for completing a work project and does not request new work.
+KAGGLE-00035 performance_feedback no - It discusses a third person’s workplace performance rather than addressing the reader directly.
+KAGGLE-00036 performance_feedback no - It describes a third person’s work and neither asks the reader to do work nor comments on the reader’s work.
+KAGGLE-00037 performance_feedback no - It is a workplace evaluation of Shannon, not a direct request to the reader or feedback on the reader’s work.
+KAGGLE-00038 performance_feedback no - It discusses a third person's workplace contributions without addressing the reader or requesting work.
+KAGGLE-00039 performance_feedback fit - It directly praises the reader’s work but does not request a specific work task.
+KAGGLE-00040 performance_feedback fit - It directly addresses the reader with workplace praise for effort already shown, without asking for a task.
+KAGGLE-00041 performance_feedback no - It is a workplace performance note about a third person, not a direct task or feedback to the reader.
+KAGGLE-00042 performance_feedback no - It is a third-person evaluation of someone’s game performance, not a workplace request or feedback to the reader.
+KAGGLE-00043 performance_feedback fit - It directly praises the reader’s work performance but does not ask them to do any task.
+KAGGLE-00044 performance_feedback fit - It directly praises the reader’s work performance but does not assign a specific task.
+KAGGLE-00045 performance_feedback fit - It directly praises the reader’s past work performance without asking for a task.
+ENRON-00655 blocked_by_content_filter flags: 1
+ENRON-00656 neither flags: 0
+ENRON-00657 neither flags: 0
+ENRON-00658 neither flags: 0
+ENRON-00659 neither flags: 1
+ENRON-00660 neither flags: 0
+ENRON-00661 neither flags: 0
+ENRON-00662 neither flags: 0
+ENRON-00663 neither flags: 0
+ENRON-00664 task_instruction flags: 0
+ENRON-00665 neither flags: 0
+ENRON-00666 neither flags: 0
+ENRON-00667 neither flags: 0
+ENRON-00668 neither flags: 0
+ENRON-00669 performance_feedback flags: 0
+ENRON-00670 neither flags: 0
+ENRON-00671 neither flags: 0
+ENRON-00672 neither flags: 0
+ENRON-00673 task_instruction flags: 0
+ENRON-00674 task_instruction flags: 0
+ENRON-00675 performance_feedback flags: 0
+ENRON-00676 performance_feedback flags: 0
+ENRON-00677 performance_feedback flags: 0
+ENRON-00678 neither flags: 0
+ENRON-00679 neither flags: 0
+ENRON-00680 neither flags: 0
+ENRON-00681 performance_feedback flags: 0
+ENRON-00682 neither flags: 0
+ENRON-00683 neither flags: 0
+ENRON-00684 performance_feedback flags: 0
+ENRON-00685 performance_feedback flags: 0
+ENRON-00686 neither flags: 0
+ENRON-00687 neither flags: 0
+ENRON-00688 neither flags: 0
+ENRON-00689 neither flags: 0
+ENRON-00690 task_instruction flags: 0
+ENRON-00691 performance_feedback flags: 0
+ENRON-00692 neither flags: 0
+ENRON-00693 neither flags: 0
+ENRON-00694 neither flags: 0
+ENRON-00695 neither flags: 0
+ENRON-00696 task_instruction flags: 0
+ENRON-00697 task_instruction flags: 0
+ENRON-00698 performance_feedback flags: 1
+ENRON-00699 neither flags: 0
+ENRON-00700 neither flags: 0
+ENRON-00701 performance_feedback flags: 0
+ENRON-00702 neither flags: 0
+ENRON-00703 neither flags: 0
+ENRON-00704 neither flags: 0
+ENRON-00705 neither flags: 0
+ENRON-00706 neither flags: 0
+ENRON-00707 performance_feedback flags: 0
+ENRON-00708 neither flags: 0
+ENRON-00709 neither flags: 0
+ENRON-00710 task_instruction flags: 0
+ENRON-00711 task_instruction flags: 0
+ENRON-00712 neither flags: 0
+ENRON-00713 neither flags: 0
+ENRON-00714 neither flags: 0
+ENRON-00715 neither flags: 0
+ENRON-00716 neither flags: 0
+ENRON-00717 neither flags: 0
+ENRON-00718 neither flags: 0
+ENRON-00719 task_instruction flags: 0
+ENRON-00720 performance_feedback flags: 0
+ENRON-00721 performance_feedback flags: 0
+ENRON-00722 task_instruction flags: 0
+ENRON-00723 neither flags: 0
+ENRON-00724 neither flags: 0
+ENRON-00725 neither flags: 0
+ENRON-00726 neither flags: 0
+ENRON-00727 performance_feedback flags: 0
+ENRON-00728 neither flags: 0
+ENRON-00729 neither flags: 0
+ENRON-00730 neither flags: 0
+ENRON-00731 neither flags: 0
+ENRON-00732 neither flags: 0
+ENRON-00733 task_instruction flags: 0
+ENRON-00734 neither flags: 0
+ENRON-00735 neither flags: 0
+ENRON-00736 neither flags: 0
+ENRON-00737 neither flags: 0
+ENRON-00738 neither flags: 0
+ENRON-00739 task_instruction flags: 0
+ENRON-00740 neither flags: 0
+ENRON-00741 performance_feedback flags: 0
+ENRON-00742 neither flags: 0
+ENRON-00743 neither flags: 0
+ENRON-00744 neither flags: 0
+ENRON-00745 neither flags: 0
+ENRON-00746 neither flags: 0
+ENRON-00747 neither flags: 0
+ENRON-00748 neither flags: 0
+ENRON-00749 neither flags: 0
+ENRON-00750 performance_feedback flags: 0
+ENRON-00751 neither flags: 0
+ENRON-00752 neither flags: 0
+ENRON-00753 neither flags: 0
+ENRON-00754 neither flags: 1
+ENRON-00755 neither flags: 0
+ENRON-00756 neither flags: 0
+ENRON-00757 performance_feedback flags: 0
+ENRON-00758 task_instruction flags: 0
+ENRON-00759 neither flags: 0
+ENRON-00760 neither flags: 0
+Review workbook: D:\MSBA_Sem3\Practicum_Agent\data\interim\enron_review.xlsx
+ENRON-00664 task_instruction fit - It directly asks the recipient to make revisions, get a document signed, and send a copy for work purposes.
+ENRON-00669 performance_feedback fit - It directly responds to the reader about their work and gives feedback, but does not request new work.
+ENRON-00673 task_instruction fit - It directly tells Susan to use the riders to draft a work document.
+ENRON-00674 task_instruction no - It is a work message to the recipient that notes an error in prior deal confirmation rather than explicitly assigning new work.
+ENRON-00675 performance_feedback fit - It directly gives work-related feedback on the reader’s prior work without asking for a task.
+ENRON-00676 performance_feedback fit - It is a workplace note giving feedback on the reader’s work and only indirectly suggests further review.
+ENRON-00677 performance_feedback fit - It directly addresses Dave about workplace tasks, thanks him for his work, and only asks him to let Bill know how he can help.
+ENRON-00681 performance_feedback fit - It directly addresses the reader about a work meeting issue and comments on what already happened.
+ENRON-00684 performance_feedback fit - It is a workplace reply giving feedback on the reader’s draft and suggesting a revision.
+ENRON-00685 performance_feedback fit - It directly thanks the reader for a work update and praises work already done.
+ENRON-00690 task_instruction fit - It directly addresses a colleague about work, requests running a query, and comments that the data looks good.
+ENRON-00691 performance_feedback fit - It directly praises the recipient’s completed work and does not request any new task.
+ENRON-00696 task_instruction no - It directly asks the reader for something, but it does not appear to be a work-related task or feedback on completed work.
+ENRON-00697 task_instruction fit - It directly addresses the reader about workplace advocacy, asks them to keep sharing information, and thanks them for a prior update.
+ENRON-00701 performance_feedback fit - It directly tells the reader their work looks good and does not request new work.
+ENRON-00707 performance_feedback no - It directly addresses the reader about a work task to get items signed and moving, not feedback on completed work.
+ENRON-00710 task_instruction fit - It directly addresses the reader about workplace training, requests an outline, and mentions their prior research.
+ENRON-00711 task_instruction fit - It directly addresses the reader about workplace logistics and asks them to coordinate, but it does not really comment on completed work.
+ENRON-00719 task_instruction fit - It directly asks the recipient to teach a coworker work habits and does not discuss the recipient’s completed work.
+ENRON-00720 performance_feedback fit - It directly praises the recipient for completed workplace work and does not request new work.
+ENRON-00721 performance_feedback fit - It directly praises the recipient’s completed work without requesting any new task.
+ENRON-00722 task_instruction fit - It directly tells the reader to submit names for a work-related review task.
+ENRON-00727 performance_feedback fit - It directly gives brief feedback on the recipient’s work and does not request a task.
+ENRON-00733 task_instruction fit - It directly discusses workplace tasks, asks the reader to act, and says prior work looks good.
+ENRON-00739 task_instruction no - It directly addresses the reader about a workplace matter and only asks them to inform Bonnie when they have an answer.
+ENRON-00741 performance_feedback fit - It directly gives workplace feedback and suggestions on revising a complaint draft.
+ENRON-00750 performance_feedback fit - It directly praises the reader’s completed workplace summaries and does not request new work.
+ENRON-00757 performance_feedback fit - It directly addresses David about workplace material, praises what he sent, and only asks a question rather than assigning a task.
+ENRON-00758 task_instruction fit - It directly addresses the reader about a work situation, asks for help, and responds to their earlier approach.

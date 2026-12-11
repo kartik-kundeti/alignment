@@ -1,0 +1,19 @@
+msg_id,dimension,meeting_score,key_score,basis,meeting_reason
+GEN-TI-021,D1,3,3,fix 1: shared-knowledge reference scores 3,"Since the text says ""same process as usual"", Maya could be familiar with the task. However, it could also be the case that the sender of the message is assuming Maya could no. Therefore, we gave it a 3."
+GEN-TI-004,D1,5,5,as agreed in the meeting,The message is clear in terms of what work is expected from the employee. So we gave it 5
+GEN-TI-020,D1,4,4,as agreed in the meeting,Task is specified and a feature in terms of B3-B6 racks is mentioned. Hence team agreed on 4.
+PUB-TI-030,D4,4,N/A,fix 4: nothing signals the task is new,"Since the message gives the steps on how-to do the task, we gave it a 4."
+GEN-TI-028,D4,N/A,N/A,as agreed in the meeting,"Since the message text says ""same like you have done many times"" we think this need not be scored on D4."
+GEN-TI-021,D4,N/A,N/A,as agreed in the meeting,"Since the message text says ""same like you have done many times"" we think this need not be scored on D4."
+PUB-PF-013,F3,N/A,ABSTAIN,fix 2: generic praise with no specific work named,"Since specific task feedback is not being given here, there is no need to score this message on F3. Hence we gave it N/A."
+GEN-PF-021,F3,N/A,N/A,as agreed in the meeting,"Since specific task feedback is not being given here, there is no need to score this message on F3. Hence we gave it N/A."
+GEN-PF-013,F3,4,4,as agreed in the meeting,"There is no comparison with earlier performance, but the goal and feedback is stated. So we gave it a 4."
+GEN-TI-001,D3,4,4,as agreed in the meeting,A concrete reason is given but its not mentioned as to who relies on it.
+PUB-TI-030,D3,2,2,as agreed in the meeting,"""To find optimal solution"" implies to us that it is the task's purpose. However, since no other details are given, it is a 2 for us."
+PUB-PF-013,F2,N/A,ABSTAIN,fix 2: generic praise with no specific work named,"If it is a complimentary feedback, we think the message need not be scored on specificity. "
+PUB-PF-030,F2,5,2,fix 5: general traits name no part of the work,"It appears to be performance review feedback from manager to their direct. Since specific areas of strengths are mentioned, we gave it a 5."
+PUB-PF-028,F4,N/A,ABSTAIN,fix 2: generic praise with no specific work named,"Since specific task feedback is not being given here, there is no need to score this message on F4. Hence we gave it N/A."
+PUB-PF-013,F4,N/A,ABSTAIN,fix 2: generic praise with no specific work named,"Since specific task feedback is not being given here, there is no need to score this message on F4. Hence we gave it N/A."
+PUB-TI-029,D5,1,1,as agreed in the meeting,"Since a task was given but nothing about progress or review Is mentioned, we gave this a 1."
+PUB-PF-013,F1,N/A,ABSTAIN,fix 2: generic praise with no specific work named,"Since specific task feedback is not being given here, there is no need to score this message on F1. Hence we gave it N/A."
+PUB-PF-022,F5,,N/A,item 6: team judged not enough information; team view is that the message is not threatening,"While the message is not thretening, it is discouraging. However, if the employee was given multiple warnings or chances before the delivery of this message, this would be a 5; but if this is the first time it is being delivered it is a 3."
