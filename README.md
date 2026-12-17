@@ -702,6 +702,7 @@ alignment/
 │   ├── evidence_cards.json     Team evidence cards
 │   └── gallup/                 Gallup passages (source PDFs and raw pages are git-ignored)
 ├── docs/                       Sharing notes, demo guide, action plan review checklist
+│   └── project_record/         Decision log, judge Q&A, rubric sources, calibration scripts and results
 ├── tests/                      pytest suite
 ├── output/                     Evaluation results
 ├── Dockerfile, render.yaml     Hosting
